@@ -8,7 +8,7 @@ The WordPress theme for [reginasreel.com](https://reginasreel.com). Classic PHP,
 2. Install **WP Pusher** (wppusher.com) and activate it. The repo is public, so it does not need a GitHub token to install.
 3. WP Pusher > Install Theme. Repository: `rsjaiy-crypto/reginasreel`. Branch: `main`. Leave "Push-to-Deploy" off for now.
 4. Appearance > Themes > Regina's Reel > **Live Preview**. The map page only exists after switching on, so it won't open in the preview.
-5. Happy? Press **Activate**. To go back, activate Astra again. Posts, pages and photos are not touched either way.
+5. Happy? Press **Activate**. Then clear the cache: Performance > Purge All Caches (W3 Total Cache). To go back, activate Astra again. Posts, pages and photos are not touched either way.
 
 ## Changing things without code
 

@@ -97,7 +97,7 @@ add_filter( 'the_content', function ( $html ) {
 			return '<div class="day">' . rr_get_tape( $bag, '22px', 'span', -1.6 ) . "<h2{$attrs}>" . esc_html( rtrim( $text, ': ' ) ) . '</h2></div>';
 		}
 		// "Morning:", "Late Lunch (After the Tour):" and other short labels.
-		if ( '4' === $m[1] && ':' === substr( $text, -1 ) && mb_strlen( $text ) <= 24 ) {
+		if ( '4' === $m[1] && ':' === substr( $text, -1 ) && mb_strlen( $text ) <= 30 ) {
 			return '<h4 class="time" id="' . esc_attr( $id ) . '">' . rr_get_tape( rtrim( $text, ': ' ), '15px', 'span', -1 ) . '</h4>';
 		}
 		if ( (int) $m[1] < 4 ) {
@@ -113,7 +113,7 @@ add_filter( 'the_content', function ( $html ) {
 	rr_toc( count( $toc ) >= 3 ? $toc : [] );
 
 	// A time of day followed by a list sits beside it.
-	$html = preg_replace( '~(<h4 class="time"(?:(?!</h4>).)*</h4>)\s*(<ul[^>]*>(?:(?!<ul|</ul>).)*</ul>)~su', '<div class="when">$1$2</div>', $html ) ?? $html;
+	$html = preg_replace( '~(<h4 class="time"(?:(?!</h4>).)*+</h4>)\s*(<ul\b[^>]*>(?:(?!</?ul\b).|(?2))*+</ul>)~su', '<div class="when">$1$2</div>', $html ) ?? $html;
 
 	// "Pro Tip: ..." paragraphs become the tip box.
 	$html = preg_replace_callback( '~<p[^>]*>\s*(?:<(?:strong|em|b)>\s*)+Pro[ -]tip:?\s*(?:</(?:strong|em|b)>\s*)+:?(.*?)</p>~isu', function ( $m ) {

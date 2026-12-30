@@ -24,7 +24,7 @@ $rr_here  = is_page() ? get_permalink() : '';
 <?php wp_body_open(); ?>
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top">
-	<a class="top__name" href="<?php echo esc_url( home_url( '/' ) ); ?>">Regina’s Reel</a>
+	<a class="top__name" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php rr_tape( 'Regina’s Reel', 'clamp(21px, 2vw, 27px)', 'span', -1.6, '', 'o' ); ?></a>
 	<nav aria-label="Main">
 		<?php if ( has_nav_menu( 'rr-a' ) ) : ?>
 			<?php wp_nav_menu( [ 'theme_location' => 'rr-a', 'container' => '', 'depth' => 1 ] ); ?>
