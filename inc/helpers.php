@@ -1,0 +1,220 @@
+<?php
+/**
+ * Small helpers used by every template: photos, links, options, label tape,
+ * post cards.
+ *
+ * @package reginas-reel
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/** Continent categories, in the order they are shown. */
+function rr_continents() {
+	return [
+		'africa'          => 'Africa',
+		'asia'            => 'Asia',
+		'europe'          => 'Europe',
+		'central-america' => 'Central America',
+		'north-america'   => 'North America',
+		'south-america'   => 'South America',
+	];
+}
+
+/** One saved setting from The Reel > Settings, or its default. */
+function rr_opt( $key ) {
+	static $defaults = null;
+	if ( null === $defaults ) {
+		$defaults = require __DIR__ . '/defaults.php';
+	}
+	$saved = get_option( 'rr_options', [] );
+	if ( is_array( $saved ) && array_key_exists( $key, $saved ) ) {
+		return $saved[ $key ];
+	}
+	return $defaults[ $key ] ?? '';
+}
+
+/** A setting with one item per line, its parts split by " | ". */
+function rr_rows( $key, $parts = 2 ) {
+	$rows = [];
+	foreach ( preg_split( '/\R/', (string) rr_opt( $key ) ) as $line ) {
+		if ( '' === trim( $line ) ) {
+			continue;
+		}
+		$rows[] = array_pad( array_map( 'trim', explode( '|', $line, $parts ) ), $parts, '' );
+	}
+	return $rows;
+}
+
+/**
+ * A theme photo's address. A photo picked in The Reel > Settings wins over
+ * the one that comes with the theme.
+ */
+function rr_img( $key ) {
+	$picked = rr_opt( 'photos' );
+	if ( is_array( $picked ) && ! empty( $picked[ $key ] ) ) {
+		$url = wp_get_attachment_image_url( (int) $picked[ $key ], '1536x1536' );
+		if ( $url ) {
+			return $url;
+		}
+	}
+	$ext = in_array( $key, [ 'hey', 'reachout' ], true ) ? 'png' : 'jpg';
+	return get_template_directory_uri() . '/assets/img/' . $key . '.' . $ext;
+}
+
+/** A page's address by what it is for. */
+function rr_url( $what ) {
+	$slugs = [
+		'about'        => 'about-regina',
+		'contact'      => 'contact-2',
+		'destinations' => 'destinations',
+		'map'          => 'where-ive-been',
+		'packing'      => 'packing-list-for-women',
+		'categories'   => 'categories',
+		'blog'         => 'blog',
+		'links'        => 'quick-links',
+	];
+	return home_url( '/' . ( $slugs[ $what ] ?? $what ) . '/' );
+}
+
+/** A category's address, or where it would be if it hasn't been made yet. */
+function rr_cat_url( $slug ) {
+	$term = get_term_by( 'slug', $slug, 'category' );
+	return $term ? get_term_link( $term ) : home_url( '/' . $slug . '/' );
+}
+
+/** Links and simple formatting are allowed in settings text. */
+function rr_text( $html ) {
+	return wp_kses( $html, [
+		'a'      => [ 'href' => [], 'target' => [], 'rel' => [] ],
+		'em'     => [],
+		'strong' => [],
+		'br'     => [],
+	] );
+}
+
+/** Label-maker tape. Screen readers get the plain words. */
+function rr_get_tape( $text, $size = '30px', $tag = 'span', $rotate = 0, $css = '', $colour = '' ) {
+	$nudge = [ 0, -.03, .02, -.015, .035, 0, -.035, .015, .03, -.02, 0, .025 ];
+	$n     = 0;
+	$words = [];
+	foreach ( preg_split( '/\s+/u', trim( wp_strip_all_tags( $text ) ) ) as $word ) {
+		$out = '';
+		foreach ( preg_split( '//u', mb_strtoupper( $word ), -1, PREG_SPLIT_NO_EMPTY ) as $ch ) {
+			$out .= '<i style="top:' . $nudge[ ( $n * 5 ) % 12 ] . 'em">' . esc_html( $ch ) . '</i>';
+			$n++;
+		}
+		$words[] = '<b>' . $out . '</b>';
+	}
+	$tag = tag_escape( $tag );
+	return sprintf(
+		'<%1$s class="rr-tape" style="font-size:%2$s;%3$s"><span class="sr-only">%4$s</span><span aria-hidden="true" class="rr-tape__in" style="transform:rotate(%5$sdeg)"><span class="tape%6$s">%7$s</span></span></%1$s>',
+		$tag,
+		esc_attr( $size ),
+		esc_attr( $css ),
+		esc_html( wp_strip_all_tags( $text ) ),
+		(float) $rotate,
+		'o' === $colour ? ' o' : '',
+		implode( ' ', $words )
+	);
+}
+
+function rr_tape( ...$args ) {
+	echo rr_get_tape( ...$args ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above.
+}
+
+/** The film-strip edge. */
+function rr_strip() {
+	echo '<div aria-hidden="true" class="strip"></div>';
+}
+
+/** The continent a category sits under, or null. */
+function rr_term_continent( $term ) {
+	$chain = array_reverse( get_ancestors( $term->term_id, 'category' ) );
+	$top   = $chain ? get_term( $chain[0], 'category' ) : $term;
+	return ( $top && ! is_wp_error( $top ) && isset( rr_continents()[ $top->slug ] ) ) ? $top : null;
+}
+
+/** The country category of a post, else its first useful category. */
+function rr_post_place( $post_id ) {
+	$fallback = null;
+	foreach ( (array) get_the_category( $post_id ) as $term ) {
+		$depth = count( get_ancestors( $term->term_id, 'category' ) );
+		if ( 1 === $depth && rr_term_continent( $term ) ) {
+			return $term;
+		}
+		if ( 0 === $depth && ! rr_term_continent( $term ) && ( ! $fallback || 'travel' === $fallback->slug ) ) {
+			$fallback = $term;
+		}
+	}
+	return $fallback;
+}
+
+/** One post card. Call inside the loop. */
+function rr_card( $ratio = '4 / 5', $heading = 'h3' ) {
+	$place = rr_post_place( get_the_ID() );
+	$meta  = ( $place ? $place->name . ', ' : '' ) . get_the_date( 'j F Y' );
+	?>
+	<article class="tile card">
+		<a href="<?php the_permalink(); ?>">
+			<span class="card__pic" style="aspect-ratio:<?php echo esc_attr( $ratio ); ?>">
+				<?php
+				if ( has_post_thumbnail() ) {
+					the_post_thumbnail( 'large', [ 'loading' => 'lazy', 'sizes' => '(max-width: 700px) 100vw, 400px' ] );
+				}
+				?>
+			</span>
+			<span class="card__meta"><?php echo esc_html( html_entity_decode( $meta ) ); ?></span>
+			<<?php echo tag_escape( $heading ); ?> class="card__title"><?php the_title(); ?></<?php echo tag_escape( $heading ); ?>>
+		</a>
+	</article>
+	<?php
+}
+
+/** A grid of cards for a query. */
+function rr_card_grid( $query, $ratio = '4 / 5', $heading = 'h3' ) {
+	echo '<div class="cards">';
+	while ( $query->have_posts() ) {
+		$query->the_post();
+		rr_card( $ratio, $heading );
+	}
+	echo '</div>';
+	wp_reset_postdata();
+}
+
+/** The picture for a destination card: its own photo, or a theme card. */
+function rr_destination_picture( $term ) {
+	$id = (int) get_term_meta( $term->term_id, 'rr_photo', true );
+	if ( $id && wp_get_attachment_image_url( $id, 'large' ) ) {
+		return [ 'url' => wp_get_attachment_image_url( $id, 'large' ), 'written' => false ];
+	}
+	// These five already have the country name handwritten on them.
+	if ( in_array( $term->slug, [ 'morocco', 'indonesia', 'spain', 'colombia', 'peru' ], true ) ) {
+		return [ 'url' => rr_img( 'c_' . $term->slug ), 'written' => true ];
+	}
+	if ( 'japan' === $term->slug ) {
+		return [ 'url' => rr_img( 'osaka' ), 'written' => false ];
+	}
+	return [ 'url' => '', 'written' => false ];
+}
+
+/** A destination card with the country name across the photo. */
+function rr_destination_card( $term, $basis = '28%', $label = true ) {
+	$pic       = rr_destination_picture( $term );
+	$continent = rr_term_continent( $term );
+	?>
+	<a class="tile dest" href="<?php echo esc_url( get_term_link( $term ) ); ?>" style="flex-basis:<?php echo esc_attr( $basis ); ?>">
+		<span class="dest__pic">
+			<?php if ( $pic['url'] ) : ?>
+				<img src="<?php echo esc_url( $pic['url'] ); ?>" alt="<?php echo $pic['written'] ? esc_attr( $term->name ) : ''; ?>" loading="lazy">
+			<?php endif; ?>
+			<?php if ( ! $pic['written'] ) : ?>
+				<?php if ( $pic['url'] ) : ?><span class="dest__tint"></span><?php endif; ?>
+				<span class="dest__name<?php echo mb_strlen( $term->name ) > 7 ? ' is-long' : ''; ?>"><?php echo esc_html( $term->name ); ?></span>
+			<?php endif; ?>
+		</span>
+		<?php if ( $label && $continent ) : ?>
+			<span class="dest__where"><?php echo esc_html( $continent->name ); ?></span>
+		<?php endif; ?>
+	</a>
+	<?php
+}

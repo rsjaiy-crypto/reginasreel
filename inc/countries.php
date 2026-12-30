@@ -1,0 +1,182 @@
+<?php
+/**
+ * Countries on the "Where I've been" map. Steph adds them in The Reel >
+ * Countries: pick a country, add a photo, fill in the boxes.
+ *
+ * Shapes are in assets/map (Natural Earth, public domain).
+ *
+ * @package reginas-reel
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+function rr_world() {
+	static $world = null;
+	if ( null === $world ) {
+		$world = json_decode( (string) file_get_contents( get_template_directory() . '/assets/map/world.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	}
+	return $world;
+}
+
+function rr_country_fields() {
+	return [
+		'moment'     => [ 'One little moment you still think about', 'area' ],
+		'read'       => [ 'Read (the book you had with you)', 'text' ],
+		'played'     => [ 'Played (the song that takes you back)', 'text' ],
+		'stayed'     => [ 'Stayed (where you stayed)', 'text' ],
+		'stay_url'   => [ 'Link for where you stayed (optional, can be an affiliate link)', 'url' ],
+		'guide_text' => [ 'Guide button wording (optional)', 'text' ],
+		'guide_url'  => [ 'Guide link (optional; empty finds your posts by itself)', 'url' ],
+	];
+}
+
+function rr_register_country_type() {
+	register_post_type( 'rr_country', [
+		'labels'              => [
+			'name'               => 'Countries',
+			'singular_name'      => 'Country',
+			'add_new'            => 'Add a country',
+			'add_new_item'       => 'Add a country',
+			'edit_item'          => 'Edit country',
+			'featured_image'     => 'Photo to fill the country with',
+			'set_featured_image' => 'Choose a photo',
+			'not_found'          => 'No countries yet.',
+		],
+		'public'              => false,
+		'show_ui'             => true,
+		'show_in_menu'        => 'the-reel',
+		'exclude_from_search' => true,
+		'supports'            => [ 'thumbnail', 'page-attributes' ],
+	] );
+}
+add_action( 'init', 'rr_register_country_type' );
+
+add_action( 'add_meta_boxes_rr_country', function () {
+	add_meta_box( 'rr-country', 'The country', 'rr_country_box', 'rr_country', 'normal', 'high' );
+} );
+
+function rr_country_box( $post ) {
+	wp_nonce_field( 'rr_country', 'rr_country_nonce' );
+	$now = get_post_meta( $post->ID, 'rr_id', true );
+	?>
+	<p><label for="rr-id"><strong>Which country?</strong></label><br>
+	<select id="rr-id" name="rr_c[id]" style="min-width:280px">
+		<option value="">Choose…</option>
+		<?php foreach ( rr_world()['c'] as $c ) : ?>
+			<option value="<?php echo esc_attr( $c['id'] ); ?>" <?php selected( $now, $c['id'] ); ?>><?php echo esc_html( $c['n'] ); ?></option>
+		<?php endforeach; ?>
+	</select></p>
+	<?php foreach ( rr_country_fields() as $key => $f ) : ?>
+		<p><label for="rr-<?php echo esc_attr( $key ); ?>"><strong><?php echo esc_html( $f[0] ); ?></strong></label><br>
+		<?php if ( 'area' === $f[1] ) : ?>
+			<textarea id="rr-<?php echo esc_attr( $key ); ?>" name="rr_c[<?php echo esc_attr( $key ); ?>]" rows="3" class="large-text"><?php echo esc_textarea( get_post_meta( $post->ID, 'rr_' . $key, true ) ); ?></textarea>
+		<?php else : ?>
+			<input id="rr-<?php echo esc_attr( $key ); ?>" name="rr_c[<?php echo esc_attr( $key ); ?>]" type="text" class="large-text" value="<?php echo esc_attr( get_post_meta( $post->ID, 'rr_' . $key, true ) ); ?>">
+		<?php endif; ?></p>
+	<?php endforeach; ?>
+	<p class="description">Leave a box empty and it won’t show. The country lights up on the map when you press Publish.</p>
+	<?php
+}
+
+add_action( 'save_post_rr_country', function ( $post_id ) {
+	if ( ! isset( $_POST['rr_country_nonce'], $_POST['rr_c'] ) || ! wp_verify_nonce( sanitize_key( $_POST['rr_country_nonce'] ), 'rr_country' ) || ! current_user_can( 'edit_post', $post_id ) || wp_is_post_autosave( $post_id ) ) {
+		return;
+	}
+	$in = wp_unslash( (array) $_POST['rr_c'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- cleaned per field below.
+	$id = sanitize_title( $in['id'] ?? '' );
+	update_post_meta( $post_id, 'rr_id', $id );
+	foreach ( rr_country_fields() as $key => $f ) {
+		$v = (string) ( $in[ $key ] ?? '' );
+		$v = 'url' === $f[1] ? esc_url_raw( trim( $v ) ) : ( 'area' === $f[1] ? sanitize_textarea_field( $v ) : sanitize_text_field( $v ) );
+		update_post_meta( $post_id, 'rr_' . $key, $v );
+	}
+	// The country's name is its title, so the list in the dashboard reads well.
+	$name = rr_country_name( $id );
+	if ( $name && get_post_field( 'post_title', $post_id ) !== $name ) {
+		wp_update_post( [ 'ID' => $post_id, 'post_title' => $name ] );
+	}
+} );
+
+/** A new country goes to the end of the row. "Order" on the right moves it. */
+add_filter( 'wp_insert_post_data', function ( $data, $post ) {
+	if ( 'rr_country' === $data['post_type'] && 'publish' === $data['post_status'] && ! $data['menu_order'] ) {
+		$last = get_posts( [ 'post_type' => 'rr_country', 'posts_per_page' => 1, 'orderby' => 'menu_order', 'order' => 'DESC', 'exclude' => [ (int) ( $post['ID'] ?? 0 ) ] ] );
+		$data['menu_order'] = $last ? $last[0]->menu_order + 1 : 1;
+	}
+	return $data;
+}, 10, 2 );
+
+function rr_country_name( $id ) {
+	foreach ( rr_world()['c'] as $c ) {
+		if ( $c['id'] === $id ) {
+			return $c['n'];
+		}
+	}
+	return '';
+}
+
+/** Everything the map page needs about each country, in order. */
+function rr_countries() {
+	$out = [];
+	foreach ( get_posts( [ 'post_type' => 'rr_country', 'posts_per_page' => -1, 'orderby' => [ 'menu_order' => 'ASC', 'title' => 'ASC' ] ] ) as $p ) {
+		$id = get_post_meta( $p->ID, 'rr_id', true );
+		if ( ! $id || isset( $out[ $id ] ) || ! preg_match( '/^[a-z0-9-]+$/', $id ) ) {
+			continue;
+		}
+		$c = [ 'id' => $id, 'name' => $p->post_title ];
+		foreach ( array_keys( rr_country_fields() ) as $key ) {
+			$c[ $key ] = (string) get_post_meta( $p->ID, 'rr_' . $key, true );
+		}
+		$photo    = get_the_post_thumbnail_url( $p, 'large' );
+		$usual    = get_post_meta( $p->ID, 'rr_usual_photo', true );
+		$c['img'] = $photo ? $photo : ( $usual ? rr_img( $usual ) : '' );
+		$file       = get_template_directory() . '/assets/map/' . $id . '.txt';
+		$c['shape'] = is_readable( $file ) ? (string) file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( ! $c['guide_url'] ) {
+			$term = get_term_by( 'slug', $id, 'category' );
+			if ( $term && $term->count > 0 ) {
+				$c['guide_url']  = get_term_link( $term );
+				$c['guide_text'] = $c['guide_text'] ? $c['guide_text'] : 'Your guide to ' . $c['name'];
+			}
+		} elseif ( ! $c['guide_text'] ) {
+			$c['guide_text'] = 'Read the guide';
+		}
+		$out[ $id ] = $c;
+	}
+	return $out;
+}
+
+/** The first countries, as in the approved design. Runs once. */
+function rr_seed_countries() {
+	if ( get_option( 'rr_seeded' ) ) {
+		return;
+	}
+	$first = [
+		'morocco'        => [ 'madrasa', [ 'stayed' => 'Dar Zelda, Marrakech', 'guide_text' => 'Marrakech and the Sahara in 10 days', 'guide_url' => home_url( '/is-marrakech-worth-visiting/' ) ] ],
+		'peru'           => [ '' ],
+		'spain'          => [ 'seville' ],
+		'indonesia'      => [ 'bali' ],
+		'japan'          => [ 'osaka' ],
+		'mexico'         => [ '' ],
+		'colombia'       => [ '' ],
+		'vietnam'        => [ 'bike' ],
+		'france'         => [ 'nice' ],
+		'italy'          => [ '' ],
+		'nigeria'        => [ '' ],
+		'united-states'  => [ '' ],
+		'united-kingdom' => [ '' ],
+	];
+	$n = 0;
+	foreach ( $first as $id => $c ) {
+		$post = wp_insert_post( [ 'post_type' => 'rr_country', 'post_status' => 'publish', 'post_title' => rr_country_name( $id ), 'menu_order' => ++$n ] );
+		if ( ! $post || is_wp_error( $post ) ) {
+			continue;
+		}
+		update_post_meta( $post, 'rr_id', $id );
+		update_post_meta( $post, 'rr_usual_photo', $c[0] );
+		foreach ( $c[1] ?? [] as $key => $v ) {
+			update_post_meta( $post, 'rr_' . $key, $v );
+		}
+	}
+	update_option( 'rr_seeded', 1 );
+}

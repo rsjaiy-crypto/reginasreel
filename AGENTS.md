@@ -1,0 +1,11 @@
+# Notes for whoever edits this theme
+
+- The repo is public. Never commit keys, tokens or anything from the database. Settings live in WordPress (`rr_options`).
+- If WP Pusher's Push-to-Deploy is on, anything on `main` goes live. Work on a branch and let Steph approve the merge.
+- `inc/defaults.php` is the starting wording. Saved settings win over it.
+- `inc/content.php` restyles posts as they are shown and never changes what is saved. It expects her usual patterns: "Day 1: ..." headings, "Morning:" h4s, "Pro Tip:" in bold.
+- `page-{slug}.php` files match her existing page addresses. Changing a page's slug unhooks its design.
+- Countries are categories under continents. The map is separate (`rr_country` posts, shapes in `assets/map`).
+- Forms have no nonce because pages may be cached. They use a hidden trap field and a limit per visitor.
+- Keep `wp_head()` and `wp_footer()`: affiliate tools and Rank Math need them.
+- UK spelling, no em dashes. Orange, black and cream only.
