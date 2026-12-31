@@ -36,6 +36,10 @@ function rr_settings_fields() {
 			'popular'      => [ 'Popular searches', 'area', $two . ' Order: name | link' ],
 			'destinations' => [ 'Destination cards, in order', 'area', 'One category slug per line, such as peru. A place shows once its category exists. Its photo is set in Posts > Categories.' ],
 		],
+		'Map page' => [
+			'map_line'  => [ 'Line above the map', 'area', '[countries] and [continents] count themselves.' ],
+			'wish_list' => [ 'My wish list', 'area', 'One country per line. They show in stripes on the map. Once you add a place in The Reel > Countries, it comes off this list by itself.' ],
+		],
 		'Plan with me page' => [
 			'plan_intro'     => [ 'Intro', 'area' ],
 			'plan_hotel_url' => [ '“Book a hotel with me” link', 'url' ],

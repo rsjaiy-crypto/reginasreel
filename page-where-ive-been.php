@@ -16,10 +16,24 @@ $rr_world = rr_world();
 $rr_first = array_key_first( $rr_all ); // The one that's open to start with: lowest "Order".
 $rr_chips = $rr_all;
 uasort( $rr_chips, fn( $a, $b ) => strcasecmp( remove_accents( $a['name'] ), remove_accents( $b['name'] ) ) );
-$rr_base  = '';
+$rr_wish  = rr_wish_list( $rr_all );
+$rr_tall  = (int) $rr_world['h'] + 66; // Room for the top of Antarctica.
+$rr_tally = array_fill_keys( array_keys( $rr_world['k'] ), 0 );
 foreach ( $rr_world['c'] as $rr_c ) {
-	if ( ! empty( $rr_c['base'] ) && ! isset( $rr_all[ $rr_c['id'] ] ) ) {
-		$rr_base .= $rr_c['d'];
+	if ( isset( $rr_all[ $rr_c['id'] ] ) && isset( $rr_tally[ $rr_c['k'] ] ) ) {
+		$rr_tally[ $rr_c['k'] ]++;
+	}
+}
+arsort( $rr_tally );
+
+/** One country on the map: its shape, plus a dot if it's too small to see. */
+function rr_map_shape( $c, $class, $name, $extra = '', $dot = 0 ) {
+	$at = 'class="' . esc_attr( $class ) . '" data-n="' . esc_attr( $name ) . '"' . $extra;
+	if ( $c['d'] ) {
+		echo '<path ' . $at . ' d="' . esc_attr( $c['d'] ) . '"/>'; // phpcs:ignore WordPress.Security.EscapeOutput
+	}
+	if ( $dot ) {
+		echo '<circle ' . $at . ' cx="' . (float) $c['x'] . '" cy="' . (float) $c['y'] . '" r="' . (float) $dot . '"/>'; // phpcs:ignore WordPress.Security.EscapeOutput
 	}
 }
 ?>
@@ -28,26 +42,35 @@ foreach ( $rr_world['c'] as $rr_c ) {
 		<?php rr_strip(); ?>
 		<div class="wrap" style="padding-top:44px;padding-bottom:54px">
 			<?php rr_tape( 'Where I’ve been', 'clamp(24px, 3.3vw, 46px)', 'h1', -1.5, 'margin:0 0 14px;text-align:center', 'o' ); ?>
-			<p style="margin:0 auto 30px;max-width:34em;text-align:center;font-size:18px"><?php echo count( $rr_all ) > 1 ? (int) count( $rr_all ) . ' countries so far. ' : ''; ?>Pick a country for one little moment, plus what I read, what I played and where I stayed.</p>
+			<p style="margin:0 auto 30px;max-width:34em;text-align:center;font-size:18px"><?php echo rr_text( strtr( rr_opt( 'map_line' ), [ '[countries]' => count( $rr_all ), '[continents]' => count( array_filter( $rr_tally ) ) ] ) ); // phpcs:ignore ?></p>
 			<div class="globe">
-			<svg class="world" viewBox="0 0 <?php echo (int) $rr_world['w'] . ' ' . (int) $rr_world['h']; ?>" role="img" aria-label="World map with the countries Regina has visited in orange">
-				<path d="<?php echo esc_attr( $rr_base ); ?>" fill="#3a2f27"/>
-				<?php foreach ( $rr_world['c'] as $rr_c ) : ?>
-					<?php
-					if ( ! isset( $rr_all[ $rr_c['id'] ] ) ) {
-						continue;
+			<svg class="world" viewBox="0 0 <?php echo (int) $rr_world['w'] . ' ' . (int) $rr_tall; ?>" role="img" aria-label="World map. Countries Steph has visited are orange and her wish list is striped.">
+				<defs><pattern id="wish" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#3a2f27"/><rect width="2" height="5" fill="#fff8f3"/></pattern></defs>
+				<?php
+				// Everywhere else first, then the wish list, then the places she's been on top.
+				foreach ( $rr_world['c'] as $rr_c ) {
+					if ( ! isset( $rr_all[ $rr_c['id'] ] ) && ! isset( $rr_wish[ $rr_c['id'] ] ) ) {
+						rr_map_shape( $rr_c, 'b', $rr_c['n'], '', $rr_c['d'] ? 0 : 1.6 );
 					}
-					$rr_on = $rr_c['id'] === $rr_first ? ' is-on' : '';
-					?>
-					<path class="c<?php echo $rr_on; ?>" data-c="<?php echo esc_attr( $rr_c['id'] ); ?>" d="<?php echo esc_attr( $rr_c['d'] ); ?>"/>
-					<?php if ( ! empty( $rr_c['small'] ) ) : ?><circle class="c<?php echo $rr_on; ?>" data-c="<?php echo esc_attr( $rr_c['id'] ); ?>" cx="<?php echo (float) $rr_c['x']; ?>" cy="<?php echo (float) $rr_c['y']; ?>" r="6"/><?php endif; ?>
-				<?php endforeach; ?>
+				}
+				foreach ( $rr_world['c'] as $rr_c ) {
+					if ( isset( $rr_wish[ $rr_c['id'] ] ) ) {
+						rr_map_shape( $rr_c, 'w', $rr_wish[ $rr_c['id'] ], ' data-w="' . esc_attr( $rr_c['id'] ) . '"', ! empty( $rr_c['small'] ) || ! $rr_c['d'] || in_array( $rr_c['id'], [ 'fiji', 'cabo-verde' ], true ) ? 5 : 0 );
+					}
+				}
+				foreach ( $rr_world['c'] as $rr_c ) {
+					if ( isset( $rr_all[ $rr_c['id'] ] ) ) {
+						rr_map_shape( $rr_c, 'c' . ( $rr_c['id'] === $rr_first ? ' is-on' : '' ), $rr_all[ $rr_c['id'] ]['name'], ' data-c="' . esc_attr( $rr_c['id'] ) . '"', ! empty( $rr_c['small'] ) ? 6 : 0 );
+					}
+				}
+				?>
 			</svg>
+			<span class="tip" aria-hidden="true" hidden></span>
 			<?php
 			$rr_at = [];
 			foreach ( $rr_world['c'] as $rr_c ) {
 				if ( isset( $rr_all[ $rr_c['id'] ] ) ) {
-					$rr_at[ $rr_c['id'] ] = 'left:' . round( 100 * $rr_c['x'] / $rr_world['w'], 2 ) . '%;top:' . round( 100 * $rr_c['y'] / $rr_world['h'], 2 ) . '%';
+					$rr_at[ $rr_c['id'] ] = 'left:' . round( 100 * $rr_c['x'] / $rr_world['w'], 2 ) . '%;top:' . round( 100 * $rr_c['y'] / $rr_tall, 2 ) . '%';
 				}
 			}
 			?>
@@ -60,6 +83,18 @@ foreach ( $rr_world['c'] as $rr_c ) {
 					<a href="#<?php echo esc_attr( $rr_c['id'] ); ?>" data-c="<?php echo esc_attr( $rr_c['id'] ); ?>" data-at="<?php echo esc_attr( $rr_at[ $rr_c['id'] ] ?? '' ); ?>"<?php echo $rr_c['id'] === $rr_first ? ' class="is-on" aria-current="true"' : ''; ?>><span><?php echo esc_html( $rr_c['name'] ); ?></span></a>
 				<?php endforeach; ?>
 			</nav>
+			<ul class="tally">
+				<?php foreach ( $rr_tally as $rr_name => $rr_n ) : ?>
+					<li<?php echo $rr_n ? '' : ' class="none"'; ?>><strong><?php echo (int) $rr_n; ?></strong><?php if ( $rr_world['k'][ $rr_name ] ) : ?> of <?php echo (int) $rr_world['k'][ $rr_name ]; ?><?php endif; ?><span><?php echo esc_html( $rr_name ); ?></span></li>
+				<?php endforeach; ?>
+			</ul>
+			<?php if ( $rr_wish ) : ?>
+				<div class="wishes">
+					<?php rr_tape( 'Still on my list', 'clamp(20px, 2.1vw, 28px)', 'h2', 1, 'text-align:center', 'o' ); ?>
+					<p>The stripy ones. Not yet, but soon.</p>
+					<ul><?php foreach ( $rr_wish as $rr_id => $rr_name ) : ?><li data-w="<?php echo esc_attr( $rr_id ); ?>"><?php echo esc_html( $rr_name ); ?></li><?php endforeach; ?></ul>
+				</div>
+			<?php endif; ?>
 		</div>
 		<?php rr_strip(); ?>
 	</section>

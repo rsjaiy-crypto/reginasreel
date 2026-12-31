@@ -62,6 +62,51 @@
 			pick(id, true);
 			history.replaceState(null, '', '#' + id);
 		});
+		// Point at any country to see its name on label tape.
+		var globe = map.querySelector('.globe');
+		var tip = map.querySelector('.tip');
+		if (globe && tip) {
+			var nudge = [0, -0.03, 0.02, -0.015, 0.035, 0, -0.035, 0.015, 0.03, -0.02, 0, 0.025];
+			var named = '';
+			var bye;
+			var hide = function () { tip.hidden = true; named = ''; };
+			var label = function (e) {
+				var el = e.target.closest('[data-n]');
+				clearTimeout(bye);
+				if (!el) { hide(); return; }
+				var name = el.getAttribute('data-n');
+				if (name !== named) {
+					named = name;
+					tip.textContent = '';
+					tip.className = 'tip tape' + (el.classList.contains('b') ? '' : ' o');
+					var n = 0;
+					Array.from(name.toUpperCase()).forEach(function (ch) {
+						var i = document.createElement('i');
+						i.style.top = nudge[(n * 5) % 12] + 'em';
+						i.textContent = ch === ' ' ? '\u00a0' : ch;
+						if (ch !== ' ') { n++; }
+						tip.appendChild(i);
+					});
+				}
+				tip.hidden = false;
+				var box = globe.getBoundingClientRect();
+				var half = tip.offsetWidth / 2;
+				var x = Math.max(half, Math.min(box.width - half, e.clientX - box.left));
+				var y = e.clientY - box.top;
+				tip.style.left = x + 'px';
+				tip.style.top = (y < 60 ? y + 26 : y - 50) + 'px';
+				if (e.pointerType === 'touch') { bye = setTimeout(hide, 1800); }
+			};
+			globe.addEventListener('pointermove', label);
+			globe.addEventListener('pointerdown', label);
+			globe.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') { hide(); } });
+			// Point at a name on the wish list and it lights up on the map.
+			map.querySelectorAll('.wishes li').forEach(function (li) {
+				var on = function (yes) { globe.querySelectorAll('[data-w="' + li.getAttribute('data-w') + '"]').forEach(function (el) { el.classList.toggle('lit', yes); }); };
+				li.addEventListener('pointerenter', function () { on(true); });
+				li.addEventListener('pointerleave', function () { on(false); });
+			});
+		}
 		if (location.hash.length > 1) { pick(decodeURIComponent(location.hash.slice(1)), false); }
 	}
 

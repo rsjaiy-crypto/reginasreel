@@ -66,6 +66,24 @@ Seville | /3-reasons-you-must-visit-seville-spain/
 Marrakech | /is-marrakech-worth-visiting/
 Osaka | /9-fun-things-to-do-in-osaka-that-arent-just-eating/',
 	'disclosure' => 'Links marked * are ads. I earn commission if you book or buy through them, at no extra cost to you.',
+	'map_line' => '[countries] countries, [continents] continents and countless cities so far. Pick one for a little moment, plus what I read, what I played and where I stayed.',
+	'wish_list' => 'Albania
+Antarctica
+Australia
+Belgium
+Cape Verde
+Chile
+Dominican Republic
+Egypt
+Eritrea
+Fiji
+Georgia
+Ghana
+Jordan
+Kenya
+Maldives
+Montenegro
+South Africa',
 	'plan_intro' => 'Been reading and thinking, “Steph, just sort it for me”? I can! I’m a travel advisor with Fora, and I book through my company, The Jaiye Concierge. Send me one hotel or hand me the whole trip.',
 	'plan_two' => 'You’ll see both options on my hotel posts. Neither one is wrong. It depends on what you want.',
 	'plan_me' => 'Extras at a lot of hotels, such as breakfast or hotel credit

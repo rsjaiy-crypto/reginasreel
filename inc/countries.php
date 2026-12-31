@@ -119,6 +119,31 @@ function rr_country_name( $id ) {
 	return '';
 }
 
+/** A country from the name someone would type, or null. */
+function rr_find_country( $name ) {
+	$slug = sanitize_title( remove_accents( trim( $name ) ) );
+	$also = [ 'cape-verde' => 'cabo-verde', 'uae' => 'united-arab-emirates', 'usa' => 'united-states', 'uk' => 'united-kingdom', 'turkiye' => 'turkey', 'czechia' => 'czech-republic' ];
+	$slug = $also[ $slug ] ?? $slug;
+	foreach ( rr_world()['c'] as $c ) {
+		if ( $slug === $c['id'] || $slug === sanitize_title( remove_accents( $c['n'] ) ) ) {
+			return $c;
+		}
+	}
+	return null;
+}
+
+/** The wish list from Settings, as id => the name she typed. Places she has been drop off. */
+function rr_wish_list( $been ) {
+	$out = [];
+	foreach ( rr_rows( 'wish_list', 1 ) as $row ) {
+		$c = rr_find_country( $row[0] );
+		if ( $c && ! isset( $been[ $c['id'] ] ) ) {
+			$out[ $c['id'] ] = wp_strip_all_tags( $row[0] );
+		}
+	}
+	return $out;
+}
+
 /** Everything the map page needs about each country, in order. */
 function rr_countries() {
 	$out = [];

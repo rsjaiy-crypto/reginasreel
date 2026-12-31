@@ -322,6 +322,23 @@ form.search button{border:0;border-radius:999px;background:var(--orange);color:v
 .pin{position:absolute;width:clamp(20px,2.7vw,34px);height:auto;transform:translate(-50%,-97%);pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}
 .pin.drop{animation:drop .45s cubic-bezier(.3,1.5,.6,1)}
 @keyframes drop{from{transform:translate(-50%,-190%);opacity:0}}
+@media (hover:hover){.map .b:hover{fill:#6b5547}}
+.map .b{fill:#3a2f27;stroke:var(--black);stroke-width:.5}
+.map circle.b{stroke:transparent;stroke-width:5}
+.map .w{fill:url(#wish);stroke:var(--cream);stroke-width:.8}
+.map .w:hover,.map .w.lit{fill:var(--cream)}
+.map .tip{position:absolute;z-index:3;transform:translateX(-50%) rotate(-1.6deg);white-space:nowrap;pointer-events:none;font:400 clamp(15px,1.5vw,20px)/1.35 "Varela Round",sans-serif}
+.map .tip:not(.o){outline:1px solid #6b5547}
+.map .tip[hidden]{display:none}
+.tally{list-style:none;margin:40px auto 0;padding:26px 0 0;border-top:1px solid #3a2f27;display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:20px 12px;text-align:center;font-size:15px;color:#e3c9b6}
+.tally strong{font:400 40px/1 var(--serif);color:var(--orange)}
+.tally span{display:block;margin-top:4px;color:#fff}
+.tally .none strong{color:#a58f80}
+.wishes{margin-top:56px;text-align:center}
+.wishes p{margin:10px 0 18px;font-size:17px}
+.wishes ul{list-style:none;margin:0 auto;padding:0;max-width:900px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.wishes li{border:1px dashed #a58f80;border-radius:999px;padding:7px 17px;font-size:16px;cursor:default}
+.wishes li:hover{background:var(--cream);color:var(--ink)}
 .map .names{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 6px;margin-top:30px}
 .map .names a{display:flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font:400 15px/1.4 "Varela Round",sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .map .names span{padding:6px 9px 6px 11px}

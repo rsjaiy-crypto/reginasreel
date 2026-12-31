@@ -18,3 +18,4 @@
 - The Destinations dropdown (`rr_destinations_drop()`) lists every country category with a post.
 - `page-plan-with-me.php` needs a page with the address `plan-with-me`. Its wording is in The Reel > Settings.
 - Photos: `rr_src()` prints two sizes. Full-size originals come from her media library (`rr_library_photos()`), and light copies are made once in `uploads/reginas-reel`. The files in `assets/img` are small fallbacks.
+- Map page: `world.json` has a continent (`k`) for each place and UN member totals at the end. The wish list is in The Reel > Settings (`wish_list`) and places drop off it once they are in Countries. `french-guiana` is split from France so it only shows orange if she goes.
