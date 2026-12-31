@@ -26,7 +26,7 @@ get_header();
 <p style="margin: 6px 0 0; font-size: 18px">IG is the best way to connect with me. I’m <a href="<?php echo esc_url( rr_opt( 'instagram' ) ); ?>" style="font-weight: 600">@reginajaiy</a>.</p>
 </form>
 <?php endif; ?>
-<div style="flex: 1.15 1 420px; min-width: min(100%, 320px); min-height: clamp(420px, 46vw, 660px); position: relative"><img src="<?php echo esc_url( rr_img( 'gate' ) ); ?>" alt="Steph in black and round sunglasses, leaning in the gateway of an orange courtyard" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 74% 50%"></div>
+<div style="flex: 1.15 1 420px; min-width: min(100%, 320px); min-height: clamp(420px, 46vw, 660px); position: relative"><img <?php rr_src( 'gate' ); ?> alt="Steph in black and round sunglasses, leaning in the gateway of an orange courtyard" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 74% 50%"></div>
 </div>
 </div>
 </section>

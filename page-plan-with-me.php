@@ -13,7 +13,7 @@ $rr_tilt = [ -1.5, 1, -.6, 1.4 ];
 ?>
 <main id="main" class="plan">
 <section class="split plan__top">
-	<div class="split__pic"><img src="<?php echo esc_url( rr_img( 'madrasa' ) ); ?>" alt="Steph smiling in front of a carved wooden door and patterned tiles in Marrakech"></div>
+	<div class="split__pic"><img <?php rr_src( 'madrasa' ); ?> alt="Steph smiling in front of a carved wooden door and patterned tiles in Marrakech"></div>
 	<div class="split__words">
 		<h1><?php rr_tape( 'Plan with me', 'clamp(27px, 3.5vw, 50px)', 'span', -1.4 ); ?></h1>
 		<p><?php echo rr_text( rr_opt( 'plan_intro' ) ); // phpcs:ignore ?></p>
@@ -52,7 +52,7 @@ $rr_tilt = [ -1.5, 1, -.6, 1.4 ];
 
 <section class="plan__qa">
 	<div class="wrap">
-		<div class="plan__pic"><img loading="lazy" src="<?php echo esc_url( rr_img( 'tea' ) ); ?>" alt="Steph holding a glass of mint tea on a rooftop"></div>
+		<div class="plan__pic"><img loading="lazy" <?php rr_src( 'tea' ); ?> alt="Steph holding a glass of mint tea on a rooftop"></div>
 		<div class="plan__qs">
 			<?php rr_tape( 'Good questions', 'clamp(23px, 2.5vw, 35px)', 'h2', 1 ); ?>
 			<?php foreach ( rr_rows( 'plan_qa', 2 ) as $rr_row ) : ?>

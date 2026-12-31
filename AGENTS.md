@@ -17,3 +17,4 @@
 - `rr_star_links()` in `inc/content.php` puts a * after links to the sites listed in The Reel > Settings (`ad_sites`). The ad line shows only when a post has one.
 - The Destinations dropdown (`rr_destinations_drop()`) lists every country category with a post.
 - `page-plan-with-me.php` needs a page with the address `plan-with-me`. Its wording is in The Reel > Settings.
+- Photos: `rr_src()` prints two sizes. Full-size originals come from her media library (`rr_library_photos()`), and light copies are made once in `uploads/reginas-reel`. The files in `assets/img` are small fallbacks.

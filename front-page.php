@@ -11,7 +11,7 @@ get_header();
 
 
 <section style="position: relative; min-height: 680px; box-sizing: border-box; padding: 226px 24px 44px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 80px; text-align: center">
-<img fetchpriority="high" src="<?php echo esc_url( rr_img( 'hero' ) ); ?>" alt="Steph with her arm raised in a peace sign, looking over the rice terraces in Bali" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 30%">
+<img fetchpriority="high" <?php rr_src( 'hero', '100vw' ); ?> alt="Steph with her arm raised in a peace sign, looking over the rice terraces in Bali" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 30%">
 <div style="position: absolute; inset: 0; background: rgba(58, 28, 8, 0.42)"></div>
 <div style="position: relative">
 <p style="margin: 0 0 12px; font-size: 15px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #ffd2b0">Welcome to Regina’s Reel</p>
@@ -44,7 +44,7 @@ get_header();
 </section>
 
 <section style="display: flex; flex-wrap: wrap; background: #fff8f3">
-<div style="flex: 1 1 420px; min-height: 460px; position: relative"><img loading="lazy" src="<?php echo esc_url( rr_img( 'portrait' ) ); ?>" alt="Regina in sunglasses and a white shirt against a bright blue wall" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%"></div>
+<div style="flex: 1 1 420px; min-height: 460px; position: relative"><img loading="lazy" <?php rr_src( 'portrait' ); ?> alt="Regina in sunglasses and a white shirt against a bright blue wall" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%"></div>
 <div style="flex: 1 1 420px; box-sizing: border-box; padding: clamp(48px, 6vw, 92px) clamp(24px, 6vw, 92px)">
 <img loading="lazy" src="<?php echo esc_url( rr_img( 'hey' ) ); ?>" alt="Hey loves" style="width: 250px; height: auto; margin-left: -4px">
 <h2 style="margin: 20px 0 18px; font-family: Oranienbaum, serif; font-weight: 400; font-size: clamp(34px, 3.2vw, 46px); line-height: 1.12; text-wrap: balance">Traveller. Dreamer. Storyteller.</h2>
@@ -67,11 +67,11 @@ get_header();
 <h2 style="margin: 0 0 34px; font-family: Oranienbaum, serif; font-weight: 400; font-size: 48px; line-height: 1.1">Where do you want to go?</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 24px">
 <a class="tile" href="<?php echo esc_url( home_url( '/ultimate-2-week-bali-itinerary/' ) ); ?>" style="flex: 1.9 1 320px; position: relative; height: 460px; overflow: hidden; color: #ffffff">
-<img loading="lazy" src="<?php echo esc_url( rr_img( 'bali' ) ); ?>" alt="Regina in a green leaf print dress watching the sunset over the water in Indonesia" style="width: 100%; height: 100%; object-fit: cover; object-position: 80% 50%">
+<img loading="lazy" <?php rr_src( 'bali' ); ?> alt="Regina in a green leaf print dress watching the sunset over the water in Indonesia" style="width: 100%; height: 100%; object-fit: cover; object-position: 80% 50%">
 <span class="place-name"><?php rr_tape( 'Bali', 'clamp(22px, 2vw, 28px)', 'span', -2.5 ); ?></span>
 </a>
 <a class="tile" href="<?php echo esc_url( home_url( '/3-reasons-you-must-visit-seville-spain/' ) ); ?>" style="flex: 1.45 1 300px; position: relative; height: 460px; overflow: hidden; color: #ffffff">
-<img loading="lazy" src="<?php echo esc_url( rr_img( 'seville' ) ); ?>" alt="Regina walking along the Setas viewpoint in Seville at golden hour" style="width: 100%; height: 100%; object-fit: cover; object-position: 55% 50%">
+<img loading="lazy" <?php rr_src( 'seville' ); ?> alt="Regina walking along the Setas viewpoint in Seville at golden hour" style="width: 100%; height: 100%; object-fit: cover; object-position: 55% 50%">
 <span class="place-name"><?php rr_tape( 'Seville', 'clamp(22px, 2vw, 28px)', 'span', 2 ); ?></span>
 </a>
 <nav aria-label="Destinations by continent" style="flex: 1 1 230px; display: flex; flex-direction: column; justify-content: space-between; font-family: Oranienbaum, serif; font-size: 27px; line-height: 1.2">
@@ -89,7 +89,7 @@ get_header();
 <p style="margin: 0 0 28px; max-width: 30em; font-size: 18px">I host group trips through my travel company, Jaiye Journeys. You simply show up, and I make sure the vibe is correct from takeoff to touchdown.</p>
 <a href="https://jaiyejourneys.com/" style="display: inline-block; background: #0b0806; color: #ffffff; font-weight: 600; text-decoration: none; padding: 13px 28px; border-radius: 999px">See the group trips</a>
 </div>
-<div style="flex: 1 1 420px; min-height: 440px; position: relative"><img loading="lazy" src="<?php echo esc_url( rr_img( 'hands' ) ); ?>" alt="Four friends touching fists on a beach, all wearing matching turquoise bracelets" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%"></div>
+<div style="flex: 1 1 420px; min-height: 440px; position: relative"><img loading="lazy" <?php rr_src( 'hands' ); ?> alt="Four friends touching fists on a beach, all wearing matching turquoise bracelets" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%"></div>
 </section>
 
 <section style="max-width: 1240px; margin: 0 auto; padding: 96px 24px">

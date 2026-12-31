@@ -11,7 +11,7 @@ get_header();
 ?>
 <main id="main">
 <section style="display: flex; flex-wrap: wrap; background: #fff8f3">
-<div style="flex: 1 1 420px; min-width: min(100%, 340px); min-height: clamp(480px, 54vw, 780px); position: relative"><img loading="lazy" src="<?php echo esc_url( rr_img( 'desert' ) ); ?>" alt="Regina with her arms stretched wide in the Sahara, wearing a bright orange headscarf" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%"></div>
+<div style="flex: 1 1 420px; min-width: min(100%, 340px); min-height: clamp(480px, 54vw, 780px); position: relative"><img loading="lazy" <?php rr_src( 'desert' ); ?> alt="Regina with her arms stretched wide in the Sahara, wearing a bright orange headscarf" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%"></div>
 <div style="flex: 1.1 1 440px; box-sizing: border-box; padding: clamp(44px, 5vw, 80px) clamp(24px, 6vw, 92px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start">
 <img loading="lazy" src="<?php echo esc_url( rr_img( 'hey' ) ); ?>" alt="Hey Loves" style="width: min(100%, 330px); height: auto; margin: 0 0 24px">
 <h1 style="margin: 0 0 26px"><?php rr_tape( 'I’m Regina Stephanie', 'clamp(16px, 2vw, 29px)', 'span', -1.2, '' ); ?><?php rr_tape( 'but everyone', 'clamp(16px, 2vw, 29px)', 'span', 0.9, '' ); ?><?php rr_tape( 'calls me Steph', 'clamp(16px, 2vw, 29px)', 'span', -0.7, '' ); ?></h1>
@@ -26,7 +26,7 @@ get_header();
 <div style="flex: 1 1 320px">
 <?php rr_tape( 'How I got here', 'clamp(23px, 2.5vw, 35px)', 'h2', -1.5, 'margin: 0 0 14px' ); ?>
 <p style="margin: 0 0 32px; font-size: 18px">If there’s one word to describe my path, it’s <em>unexpected</em>.</p>
-<img loading="lazy" src="<?php echo esc_url( rr_img( 'seville' ) ); ?>" alt="Regina walking along the Setas viewpoint in Seville at golden hour" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 55% 50%">
+<img loading="lazy" <?php rr_src( 'seville' ); ?> alt="Regina walking along the Setas viewpoint in Seville at golden hour" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 55% 50%">
 <p style="margin: 12px 0 0; font-size: 15px; color: #18120e">Seville, where it all started</p>
 </div>
 <ol style="flex: 1.7 1 460px; min-width: 0; list-style: none; margin: 0; padding: 0; font-size: 18px; line-height: 1.6">
@@ -48,7 +48,7 @@ foreach ( rr_rows( 'about_steps', 2 ) as $rr_i => $rr_row ) :
 <p style="margin: 0 0 20px"><?php echo rr_text( $rr_p ); // phpcs:ignore ?></p>
 <?php endforeach; ?>
 </div>
-<div style="flex: 1 1 380px"><div style="background: #0b0806; padding: 0 26px; transform: rotate(2deg)"><?php rr_strip(); ?><img loading="lazy" src="<?php echo esc_url( rr_img( 'bike' ) ); ?>" alt="Regina grinning in a camouflage helmet on the back of a motorbike in Hanoi" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 60% 40%"><?php rr_strip(); ?></div></div>
+<div style="flex: 1 1 380px"><div style="background: #0b0806; padding: 0 26px; transform: rotate(2deg)"><?php rr_strip(); ?><img loading="lazy" <?php rr_src( 'bike' ); ?> alt="Regina grinning in a camouflage helmet on the back of a motorbike in Hanoi" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 60% 40%"><?php rr_strip(); ?></div></div>
 </section>
 
 <section style="background: #fff8f3; padding: 92px 24px 100px">

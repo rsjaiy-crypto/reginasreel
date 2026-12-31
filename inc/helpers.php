@@ -50,19 +50,123 @@ function rr_rows( $key, $parts = 2 ) {
 }
 
 /**
- * A theme photo's address. A photo picked in The Reel > Settings wins over
- * the one that comes with the theme.
+ * Photos that are in Steph's media library at full size. The theme's own
+ * copies are small, so these win. Path, then where to crop: how far down it
+ * starts and how tall it is, as parts of the height.
+ */
+function rr_library_photos() {
+	return [
+		'desert'   => [ '2024/07/PXL_20240216_172116930' ],
+		'portrait' => [ '2024/07/PXL_20240213_120131183', .14, .573 ],
+		'madrasa'  => [ '2024/12/Photo-Feb-7-2024-2' ],
+		'tea'      => [ '2024/12/Photo-Feb-7-2024' ],
+	];
+}
+
+/**
+ * A sharp but light copy of a big photo, made once and kept in
+ * uploads/reginas-reel. Returns its address, or '' if it can't be made.
+ */
+function rr_sized( $file, $name, $width, $crop = [] ) {
+	$up   = wp_upload_dir( null, false );
+	$webp = wp_image_editor_supports( [ 'mime_type' => 'image/webp' ] );
+	$out  = 'reginas-reel/' . sanitize_file_name( $name . '-' . $width ) . ( $webp ? '.webp' : '.jpg' );
+	$path = $up['basedir'] . '/' . $out;
+	if ( file_exists( $path ) ) {
+		return $up['baseurl'] . '/' . $out;
+	}
+	$failed = 'rr_no_' . md5( $out );
+	if ( ! is_readable( $file ) || get_transient( $failed ) ) {
+		return '';
+	}
+	set_transient( $failed, 1, HOUR_IN_SECONDS ); // Cleared below if it works.
+	wp_mkdir_p( dirname( $path ) );
+	$img = wp_get_image_editor( $file );
+	if ( is_wp_error( $img ) ) {
+		return '';
+	}
+	$img->maybe_exif_rotate();
+	$size = $img->get_size();
+	if ( $crop ) {
+		$img->crop( 0, (int) round( $crop[0] * $size['height'] ), $size['width'], (int) round( $crop[1] * $size['height'] ) );
+	}
+	if ( $size['width'] > $width ) {
+		$img->resize( $width, null );
+	}
+	$img->set_quality( 82 );
+	$tmp   = $up['basedir'] . '/reginas-reel/' . wp_generate_password( 8, false ) . ( $webp ? '.webp' : '.jpg' );
+	$saved = $img->save( $tmp, $webp ? 'image/webp' : 'image/jpeg' );
+	if ( is_wp_error( $saved ) || ! rename( $saved['path'], $path ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions
+		return '';
+	}
+	delete_transient( $failed );
+	return $up['baseurl'] . '/' . $out;
+}
+
+/** A photo's two sizes, small then large, or [] if only the theme's copy exists. */
+function rr_img_sizes( $key ) {
+	static $done = [];
+	if ( isset( $done[ $key ] ) ) {
+		return $done[ $key ];
+	}
+	$picked = (array) rr_opt( 'photos' );
+	$file   = '';
+	$crop   = [];
+	$name   = $key;
+	if ( ! empty( $picked[ $key ] ) ) {
+		$id   = (int) $picked[ $key ];
+		$file = (string) ( wp_get_original_image_path( $id ) ?: get_attached_file( $id ) );
+		$name = $key . '-' . $id;
+	} elseif ( isset( rr_library_photos()[ $key ] ) ) {
+		$p    = rr_library_photos()[ $key ];
+		$crop = array_slice( $p, 1 );
+		$base = wp_upload_dir( null, false )['basedir'] . '/' . $p[0];
+		foreach ( [ '.jpg', '-scaled.jpg' ] as $end ) {
+			if ( ! $file && file_exists( $base . $end ) ) {
+				$file = $base . $end;
+			}
+		}
+	}
+	$urls = [];
+	if ( $file ) {
+		foreach ( [ 800, 1600 ] as $w ) {
+			$url = rr_sized( $file, $name, $w, $crop );
+			if ( $url ) {
+				$urls[ $w ] = $url;
+			}
+		}
+	}
+	$done[ $key ] = 2 === count( $urls ) ? $urls : [];
+	return $done[ $key ];
+}
+
+/**
+ * A theme photo's address. A photo picked in The Reel > Settings wins, then
+ * the full-size one in the media library, then the copy in the theme.
  */
 function rr_img( $key ) {
+	$sizes = rr_img_sizes( $key );
+	if ( $sizes ) {
+		return $sizes[1600];
+	}
 	$picked = rr_opt( 'photos' );
 	if ( is_array( $picked ) && ! empty( $picked[ $key ] ) ) {
-		$url = wp_get_attachment_image_url( (int) $picked[ $key ], '1536x1536' );
+		$url = wp_get_attachment_image_url( (int) $picked[ $key ], 'full' );
 		if ( $url ) {
 			return $url;
 		}
 	}
 	$ext = in_array( $key, [ 'hey', 'reachout' ], true ) ? 'png' : 'jpg';
 	return get_template_directory_uri() . '/assets/img/' . $key . '.' . $ext;
+}
+
+/** The src of an <img>, with a small and a large file for the browser to choose from. */
+function rr_src( $key, $sizes = '(min-width: 900px) 55vw, 100vw' ) {
+	echo 'src="' . esc_url( rr_img( $key ) ) . '"';
+	$urls = rr_img_sizes( $key );
+	if ( $urls ) {
+		echo ' srcset="' . esc_url( $urls[800] ) . ' 800w, ' . esc_url( $urls[1600] ) . ' 1600w" sizes="' . esc_attr( $sizes ) . '"';
+	}
 }
 
 /** A page's address by what it is for. */

@@ -70,7 +70,7 @@ $rr_by = 'By <a href="' . esc_url( rr_url( 'about' ) ) . '">Regina Stephanie</a>
 </article>
 
 <section class="author">
-	<div class="author__pic"><img loading="lazy" src="<?php echo esc_url( rr_img( 'portrait' ) ); ?>" alt="Regina in sunglasses and a white shirt against a bright blue wall"></div>
+	<div class="author__pic"><img loading="lazy" <?php rr_src( 'portrait' ); ?> alt="Regina in sunglasses and a white shirt against a bright blue wall"></div>
 	<div class="author__words">
 		<?php rr_tape( 'Written by Regina Stephanie', 'clamp(18px, 1.9vw, 27px)', 'h2', -1.2, 'margin:0 0 14px' ); ?>
 		<p><?php echo rr_text( rr_opt( 'author_bio' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
