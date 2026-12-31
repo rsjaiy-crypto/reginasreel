@@ -31,7 +31,7 @@ $rr_here  = is_page() ? get_permalink() : '';
 		<?php else : ?>
 			<ul>
 				<?php foreach ( $rr_items as $rr_name => $rr_link ) : ?>
-					<li><a href="<?php echo esc_url( $rr_link ); ?>"<?php echo $rr_here === $rr_link ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $rr_name ); ?></a></li>
+					<li<?php echo 'Destinations' === $rr_name ? ' class="has-drop"' : ''; ?>><a href="<?php echo esc_url( $rr_link ); ?>"<?php echo $rr_here === $rr_link ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $rr_name ); ?></a><?php if ( 'Destinations' === $rr_name ) { rr_destinations_drop(); } ?></li>
 				<?php endforeach; ?>
 			</ul>
 		<?php endif; ?>

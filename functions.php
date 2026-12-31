@@ -11,6 +11,7 @@ require __DIR__ . '/inc/helpers.php';
 require __DIR__ . '/inc/parts.php';
 require __DIR__ . '/inc/settings.php';
 require __DIR__ . '/inc/countries.php';
+require __DIR__ . '/inc/facts.php';
 require __DIR__ . '/inc/content.php';
 require __DIR__ . '/inc/forms.php';
 

@@ -9,3 +9,10 @@
 - Forms have no nonce because pages may be cached. They use a hidden trap field and a limit per visitor.
 - Keep `wp_head()` and `wp_footer()`: affiliate tools and Rank Math need them.
 - UK spelling, no em dashes. Orange, black and cream only.
+
+
+## Quick facts and ad links
+
+- `inc/facts.php`: the form under each post (meta `rr_facts`), the box it draws, and the older hand-built boxes. `[quick_facts]` moves the box. `assets/map/facts.json` only pre-fills the form.
+- `rr_star_links()` in `inc/content.php` puts a * after links to the sites listed in The Reel > Settings (`ad_sites`). The ad line shows only when a post has one.
+- The Destinations dropdown (`rr_destinations_drop()`) lists every country category with a post.

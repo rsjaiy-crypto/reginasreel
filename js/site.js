@@ -3,6 +3,24 @@
 	'use strict';
 	document.documentElement.classList.add('js');
 
+	// Destinations menu: the arrow opens it on phones and with a keyboard.
+	var dropBtn = document.querySelector('.drop-btn');
+	if (dropBtn) {
+		var item = dropBtn.parentNode;
+		var show = function (on) { item.classList.toggle('is-open', on); dropBtn.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+		dropBtn.addEventListener('click', function () { show(!item.classList.contains('is-open')); });
+		if (matchMedia('(hover: hover) and (min-width: 861px)').matches) {
+			var wait;
+			item.addEventListener('mouseenter', function () { clearTimeout(wait); show(true); });
+			item.addEventListener('mouseleave', function () { wait = setTimeout(function () { show(false); }, 180); });
+		}
+		document.addEventListener('click', function (e) { if (!item.contains(e.target)) { show(false); } });
+		document.addEventListener('keydown', function (e) {
+			if (e.key === 'Escape' && item.classList.contains('is-open')) { show(false); dropBtn.focus(); }
+		});
+		item.addEventListener('focusout', function (e) { if (e.relatedTarget && !item.contains(e.relatedTarget)) { show(false); } });
+	}
+
 	// Remember things between visits when the browser allows it.
 	var store = {
 		get: function (k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } },

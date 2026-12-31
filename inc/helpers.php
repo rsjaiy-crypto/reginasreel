@@ -27,6 +27,10 @@ function rr_opt( $key ) {
 		$defaults = require __DIR__ . '/defaults.php';
 	}
 	$saved = get_option( 'rr_options', [] );
+	// The first affiliate line said "may earn", which is too vague for the UK rules.
+	if ( 'disclosure' === $key && 0 === strpos( (string) ( $saved[ $key ] ?? '' ), 'This post has affiliate links. If you book' ) ) {
+		unset( $saved[ $key ] );
+	}
 	if ( is_array( $saved ) && array_key_exists( $key, $saved ) ) {
 		return $saved[ $key ];
 	}

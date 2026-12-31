@@ -26,6 +26,18 @@ function rr_is_checklist( $post_id ) {
 	return '' === $set ? 'packing-list-for-women' === get_post_field( 'post_name', $post_id ) : '1' === $set;
 }
 
+/**
+ * Put a * after every link to a site that pays commission. The list of sites
+ * is in The Reel > Settings. A link that already has one is left alone.
+ */
+function rr_star_links( $html ) {
+	$sites = implode( '|', array_map( fn( $s ) => preg_quote( $s, '~' ), preg_split( '/[\s,]+/', strtolower( (string) rr_opt( 'ad_sites' ) ), -1, PREG_SPLIT_NO_EMPTY ) ) );
+	if ( ! $sites ) {
+		return $html;
+	}
+	return preg_replace( '~<a\b[^>]*\bhref=["\']https?://(?:[^/"\']*\.)?(?:' . $sites . ')(?=[/:?#"\'])[^>]*>(?:(?!</a>).)*+</a>(?!\s*(?:</(?:strong|em|b)>\s*)*(?:\*|<sup class="ad"))~isu', '$0<sup class="ad"><span aria-hidden="true">*</span><span class="sr-only"> (ad)</span></sup>', $html ) ?? $html;
+}
+
 /** Does this post show the affiliate line? Travel posts do unless told not to. */
 function rr_is_affiliate( $post_id ) {
 	$set = get_post_meta( $post_id, 'rr_affiliate', true );
@@ -37,7 +49,7 @@ add_action( 'add_meta_boxes_post', function () {
 		wp_nonce_field( 'rr_post', 'rr_post_nonce' );
 		?>
 		<p><label><input type="checkbox" name="rr_checklist" value="1" <?php checked( rr_is_checklist( $post->ID ) ); ?>> Readers can tick off the lists</label></p>
-		<p><label><input type="checkbox" name="rr_affiliate" value="1" <?php checked( rr_is_affiliate( $post->ID ) ); ?>> Show the affiliate line</label></p>
+		<p><label><input type="checkbox" name="rr_affiliate" value="1" <?php checked( rr_is_affiliate( $post->ID ) ); ?>> Star my affiliate links and show the ad line</label></p>
 		<p><label>Pinterest pin link<br><input type="text" name="rr_pin" class="widefat" value="<?php echo esc_attr( get_post_meta( $post->ID, 'rr_pin', true ) ); ?>"></label></p>
 		<?php
 	}, 'post', 'side' );
@@ -70,6 +82,13 @@ add_filter( 'the_content', function ( $html ) {
 	$n     = 0;
 	$check = rr_is_checklist( get_the_ID() );
 
+	// The facts box waits outside so its own headings are left alone.
+	$facts = rr_facts_box( get_the_ID() );
+	$html  = rr_place_facts( $html, get_the_ID(), $facts ? '<!--rr-facts-->' : '' );
+	if ( $facts ) {
+		$heads[2][] = [ 'quick-facts', '', 'Quick facts' ];
+	}
+
 	$html = preg_replace_callback( '~<h([2-5])([^>]*)>(.*?)</h\1>~su', function ( $m ) use ( &$days, &$heads, &$n, $check ) {
 		$text = trim( html_entity_decode( wp_strip_all_tags( $m[3] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
 		if ( '' === $text ) {
@@ -81,6 +100,10 @@ add_filter( 'the_content', function ( $html ) {
 		}
 		$n++;
 		$id    = 'part-' . $n;
+		if ( '2' === $m[1] && preg_match( '~Quick Facts~i', $text ) ) {
+			$heads[2][] = [ $id, '', $text ];
+			return '<h2 id="' . $id . '">' . rr_get_tape( $text, 'clamp(18px, 2vw, 25px)', 'span', -1.4 ) . '</h2>';
+		}
 		$attrs = preg_match( '/\sid=["\']([^"\']+)/', $m[2], $has ) ? $m[2] : $m[2] . ' id="' . $id . '"';
 		$id    = $has[1] ?? $id;
 
@@ -131,7 +154,11 @@ add_filter( 'the_content', function ( $html ) {
 	}
 
 	// Empty paragraphs left over from the old layout.
-	return preg_replace( '~<p[^>]*>(?:\s|&nbsp;)*</p>~u', '', $html ) ?? $html;
+	$html = preg_replace( '~<p[^>]*>(?:\s|&nbsp;)*</p>~u', '', $html ) ?? $html;
+
+	$html = str_replace( '<!--rr-facts-->', $facts, $html );
+
+	return rr_is_affiliate( get_the_ID() ) ? rr_star_links( $html ) : $html;
 }, 98 );
 
 add_filter( 'excerpt_length', fn() => 26 );

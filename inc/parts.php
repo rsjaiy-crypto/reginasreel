@@ -142,3 +142,33 @@ function rr_destination_terms() {
 	}
 	return $terms;
 }
+
+/**
+ * The list that drops down from Destinations: every country with a post,
+ * under its continent. New countries add themselves.
+ */
+function rr_destinations_drop() {
+	$groups = [];
+	foreach ( rr_continents() as $slug => $name ) {
+		$top = get_term_by( 'slug', $slug, 'category' );
+		$sub = $top ? get_terms( [ 'taxonomy' => 'category', 'parent' => $top->term_id, 'hide_empty' => true, 'orderby' => 'name' ] ) : [];
+		if ( $sub && ! is_wp_error( $sub ) ) {
+			$groups[] = [ $top, $sub ];
+		}
+	}
+	if ( ! $groups ) {
+		return;
+	}
+	?>
+	<button type="button" class="drop-btn" aria-expanded="false" aria-controls="drop-destinations"><span class="sr-only">Show the destinations</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>
+	<div class="drop" id="drop-destinations">
+		<div class="drop__in">
+			<?php foreach ( $groups as $g ) : ?>
+				<div><a class="drop__top" href="<?php echo esc_url( get_term_link( $g[0] ) ); ?>"><?php echo esc_html( html_entity_decode( $g[0]->name ) ); ?></a>
+				<?php foreach ( $g[1] as $t ) : ?><a href="<?php echo esc_url( get_term_link( $t ) ); ?>"><?php echo esc_html( html_entity_decode( $t->name ) ); ?></a><?php endforeach; ?></div>
+			<?php endforeach; ?>
+		</div>
+		<a class="drop__all" href="<?php echo esc_url( rr_url( 'destinations' ) ); ?>">See them all</a>
+	</div>
+	<?php
+}

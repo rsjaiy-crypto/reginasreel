@@ -62,7 +62,7 @@ $rr_by = 'By <a href="' . esc_url( rr_url( 'about' ) ) . '">Regina Stephanie</a>
 			</nav>
 		<?php endif; ?>
 		<div class="words<?php echo $rr_list ? ' is-list' : ''; ?>" id="list" data-post="<?php echo (int) $rr_id; ?>">
-			<?php if ( rr_is_affiliate( $rr_id ) && rr_opt( 'disclosure' ) ) : ?><p class="small"><?php echo esc_html( rr_opt( 'disclosure' ) ); ?></p><?php endif; ?>
+			<?php if ( false !== strpos( $rr_words, 'class="ad"' ) && rr_opt( 'disclosure' ) ) : ?><p class="small"><?php echo esc_html( rr_opt( 'disclosure' ) ); ?></p><?php endif; ?>
 			<?php echo $rr_words; // phpcs:ignore WordPress.Security.EscapeOutput -- post content, filtered by WordPress. ?>
 			<?php wp_link_pages(); ?>
 		</div>

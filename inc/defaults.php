@@ -65,7 +65,21 @@ turkey',
 Seville | /3-reasons-you-must-visit-seville-spain/
 Marrakech | /is-marrakech-worth-visiting/
 Osaka | /9-fun-things-to-do-in-osaka-that-arent-just-eating/',
-	'disclosure' => 'This post has affiliate links. If you book or buy through them I may earn a commission, at no extra cost to you.',
+	'disclosure' => 'Links marked * are ads. I earn commission if you book or buy through them, at no extra cost to you.',
+	'ad_sites' => 'trips.foratravel.com
+booking.com
+expedia.com
+expedia.co.uk
+hotels.com
+agoda.com
+vrbo.com
+stay22.com
+viator.com
+getyourguide.com
+getyourguide.co.uk
+klook.com
+discovercars.com
+tp.st',
 	'instagram_shortcode' => '',
 	'klaviyo_company' => '',
 	'klaviyo_list' => '',

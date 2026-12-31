@@ -56,7 +56,7 @@ get_header();
 
 <section style="max-width: 1240px; margin: 0 auto; padding: 100px 24px 96px">
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 30px; margin-bottom: 34px">
-<h2 style="margin: 0; font-family: Oranienbaum, serif; font-weight: 400; font-size: 48px; line-height: 1.1">New on the reel</h2>
+<?php rr_tape( 'New on the reel', 'clamp(23px, 2.5vw, 35px)', 'h2', -1.2 ); ?>
 <a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" style="font-weight: 600; padding: 8px 0">See all posts</a>
 </div>
 <?php rr_card_grid( new WP_Query( [ 'posts_per_page' => 3, 'ignore_sticky_posts' => true, 'no_found_rows' => true ] ) ); ?>
