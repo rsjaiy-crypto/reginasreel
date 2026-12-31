@@ -73,6 +73,20 @@ function rr_settings_fields() {
 	];
 }
 
+/** The tabs across the top of Settings: name, the groups on it, its photos. */
+function rr_settings_tabs() {
+	return [
+		'home'  => [ 'Homepage', [ 'Homepage and destinations' ], [ 'hero', 'portrait', 'bali', 'seville', 'hands' ] ],
+		'about' => [ 'About', [ 'About page' ], [ 'desert', 'bike' ] ],
+		'bio'   => [ 'Link in bio', [ 'Right now I’m… (link in bio)', 'Link in bio' ], [ 'sling', 'kit' ] ],
+		'plan'  => [ 'Plan with me', [ 'Plan with me page' ], [ 'madrasa', 'tea' ] ],
+		'map'   => [ 'Map', [ 'Map page' ], [] ],
+		'facts' => [ 'Quick facts', [ 'Quick facts' ], [] ],
+		'links' => [ 'Your links and Contact', [ 'Your links' ], [ 'gate' ] ],
+		'money' => [ 'Emails and affiliates', [ 'Emails and affiliates' ], [] ],
+	];
+}
+
 function rr_photo_slots() {
 	return [
 		'hero'     => 'Homepage top photo',
@@ -119,6 +133,9 @@ function rr_settings_page() {
 	if ( ! current_user_can( 'edit_pages' ) ) {
 		return;
 	}
+	$tabs = rr_settings_tabs();
+	$tab  = sanitize_key( $_GET['tab'] ?? '' ); // phpcs:ignore WordPress.Security.NonceVerification -- only picks what to show.
+	$tab  = isset( $tabs[ $tab ] ) ? $tab : 'home';
 	if ( isset( $_POST['rr_save'] ) && check_admin_referer( 'rr_settings' ) ) {
 		$in  = wp_unslash( $_POST['rr'] ?? [] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 		$old = (array) get_option( 'rr_options', [] );
@@ -149,7 +166,9 @@ function rr_settings_page() {
 				}
 			}
 		}
-		$new['photos'] = array_filter( array_map( 'absint', array_intersect_key( (array) ( $in['photos'] ?? [] ), rr_photo_slots() ) ) );
+		// Only this tab's photos were sent, so the others stay as they are.
+		$sent          = array_map( 'absint', array_intersect_key( (array) ( $in['photos'] ?? [] ), rr_photo_slots() ) );
+		$new['photos'] = array_filter( $sent + (array) ( $old['photos'] ?? [] ) );
 		update_option( 'rr_options', $new );
 		echo '<div class="notice notice-success is-dismissible"><p>Saved.</p></div>';
 	}
@@ -157,10 +176,15 @@ function rr_settings_page() {
 	?>
 	<div class="wrap">
 		<h1>The Reel: settings</h1>
-		<p>Change the wording here and press Save. Links, <code>&lt;em&gt;</code> and <code>&lt;strong&gt;</code> work in the longer boxes.</p>
+		<nav class="nav-tab-wrapper" aria-label="Settings pages" style="margin-bottom:16px">
+			<?php foreach ( $tabs as $key => $t ) : ?>
+				<a href="<?php echo esc_url( admin_url( 'admin.php?page=the-reel&tab=' . $key ) ); ?>" class="nav-tab<?php echo $key === $tab ? ' nav-tab-active' : ''; ?>"<?php echo $key === $tab ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $t[0] ); ?></a>
+			<?php endforeach; ?>
+		</nav>
+		<p>Change the wording here and press Save. Each tab saves on its own. Links, <code>&lt;em&gt;</code> and <code>&lt;strong&gt;</code> work in the longer boxes.</p>
 		<form method="post">
 			<?php wp_nonce_field( 'rr_settings' ); ?>
-			<?php foreach ( rr_settings_fields() as $group => $fields ) : ?>
+			<?php foreach ( array_intersect_key( rr_settings_fields(), array_flip( $tabs[ $tab ][1] ) ) as $group => $fields ) : ?>
 				<h2><?php echo esc_html( $group ); ?></h2>
 				<table class="form-table" role="presentation">
 					<?php foreach ( $fields as $key => $f ) : ?>
@@ -184,12 +208,14 @@ function rr_settings_page() {
 					<?php endforeach; ?>
 				</table>
 			<?php endforeach; ?>
+			<?php if ( $tabs[ $tab ][2] ) : ?>
 			<h2>Photos</h2>
 			<table class="form-table" role="presentation">
-				<?php foreach ( rr_photo_slots() as $key => $label ) : ?>
+				<?php foreach ( array_intersect_key( rr_photo_slots(), array_flip( $tabs[ $tab ][2] ) ) as $key => $label ) : ?>
 					<tr><th scope="row"><?php echo esc_html( $label ); ?></th><td><?php rr_photo_picker( 'rr[photos][' . $key . ']', (int) ( $photos[ $key ] ?? 0 ) ); ?></td></tr>
 				<?php endforeach; ?>
 			</table>
+			<?php endif; ?>
 			<p class="submit"><button class="button button-primary button-hero" name="rr_save" value="1">Save</button></p>
 		</form>
 	</div>
