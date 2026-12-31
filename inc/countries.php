@@ -74,6 +74,8 @@ function rr_country_box( $post ) {
 			<input id="rr-<?php echo esc_attr( $key ); ?>" name="rr_c[<?php echo esc_attr( $key ); ?>]" type="text" class="large-text" value="<?php echo esc_attr( get_post_meta( $post->ID, 'rr_' . $key, true ) ); ?>">
 		<?php endif; ?></p>
 	<?php endforeach; ?>
+	<p><strong>Second photo (optional). Shows as an instant photo beside the words.</strong></p>
+	<?php rr_photo_picker( 'rr_c[second]', (int) get_post_meta( $post->ID, 'rr_second', true ) ); ?>
 	<p class="description">Leave a box empty and it won’t show. The country lights up on the map when you press Publish.</p>
 	<?php
 }
@@ -90,6 +92,7 @@ add_action( 'save_post_rr_country', function ( $post_id ) {
 		$v = 'url' === $f[1] ? esc_url_raw( trim( $v ) ) : ( 'area' === $f[1] ? sanitize_textarea_field( $v ) : sanitize_text_field( $v ) );
 		update_post_meta( $post_id, 'rr_' . $key, $v );
 	}
+	update_post_meta( $post_id, 'rr_second', absint( $in['second'] ?? 0 ) );
 	// The country's name is its title, so the list in the dashboard reads well.
 	$name = rr_country_name( $id );
 	if ( $name && get_post_field( 'post_title', $post_id ) !== $name ) {
@@ -129,7 +132,15 @@ function rr_countries() {
 		}
 		$photo    = get_the_post_thumbnail_url( $p, 'large' );
 		$usual    = get_post_meta( $p->ID, 'rr_usual_photo', true );
-		$c['img'] = $photo ? $photo : ( $usual ? rr_img( $usual ) : '' );
+		$own      = '/assets/img/m_' . $id;
+		$has_own  = file_exists( get_template_directory() . $own . '.jpg' );
+		$c['img'] = $photo ? $photo : ( $has_own ? get_template_directory_uri() . $own . '.jpg' : ( $usual ? rr_img( $usual ) : '' ) );
+		// The second photo, shown as an instant photo beside the words.
+		$second    = (int) get_post_meta( $p->ID, 'rr_second', true );
+		$c['snap'] = $second ? (string) wp_get_attachment_image_url( $second, 'large' ) : '';
+		if ( ! $c['snap'] && file_exists( get_template_directory() . $own . '-2.jpg' ) ) {
+			$c['snap'] = get_template_directory_uri() . $own . '-2.jpg';
+		}
 		$file       = get_template_directory() . '/assets/map/' . $id . '.txt';
 		$c['shape'] = is_readable( $file ) ? (string) file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions
 		if ( ! $c['guide_url'] ) {

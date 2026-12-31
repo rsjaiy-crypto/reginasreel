@@ -251,18 +251,26 @@ footer .form-error{color:#ffb98a}
 /* Map */
 .map svg.world{display:block;width:100%;height:auto}
 .map .c{fill:var(--orange);stroke:var(--black);cursor:pointer}
-.map .c:hover,.map .c.is-on{fill:#fff}
-.map .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}
-.map .chips a{display:flex;align-items:center;border:1px solid var(--orange);border-radius:999px;color:#fff;text-decoration:none;font-size:16px;font-weight:500;min-height:44px;box-sizing:border-box;padding:0 20px}
-.map .chips a:hover{color:var(--orange)}
-.map .chips a.is-on{background:var(--orange);color:var(--ink)!important}
-.country{max-width:1140px;margin:0 auto;padding:76px 24px 84px;display:flex;flex-wrap:wrap;gap:40px 80px;align-items:center}
+.map .c:hover{fill:#ffa265}
+.globe{position:relative}
+.pin{position:absolute;width:clamp(20px,2.7vw,34px);height:auto;transform:translate(-50%,-97%);pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}
+.pin.drop{animation:drop .45s cubic-bezier(.3,1.5,.6,1)}
+@keyframes drop{from{transform:translate(-50%,-190%);opacity:0}}
+.map .names{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 6px;margin-top:30px}
+.map .names a{display:flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font:400 15px/1.4 "Varela Round",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.map .names span{padding:6px 9px 6px 11px}
+.map .names a:not(.is-on):hover span{color:var(--orange)}
+.map .names .is-on span{color:#f6f5f1!important;background:linear-gradient(180deg,#e2752f 0,#c55208 14%,#b94a03 62%,#cc5a12 100%);text-shadow:0 .045em 0 #7a3000,0 -.03em .02em #fff,.03em .06em .1em #6b2900;transform:rotate(-2deg)}
+.snap{flex:0 0 auto;width:min(230px,60vw);background:#fff;padding:12px 12px 40px;box-shadow:0 3px 14px rgba(24,18,14,.22);transform:rotate(3deg);margin:0 auto}
+.snap img{width:100%;aspect-ratio:1;object-fit:cover}
+.place-name{position:absolute;left:18px;bottom:16px}
+.country{max-width:1140px;margin:0 auto;padding:76px 24px 84px;display:flex;flex-wrap:wrap;gap:40px 60px;align-items:center}
 .country+.country{border-top:1px solid var(--line)}
 .js .country:not(.is-on){display:none}
 .js .country+.country{border-top:0}
-.country__shape{flex:1 1 340px}
+.country__shape{flex:1 1 320px}
 .country__shape svg{display:block;width:100%;max-width:480px;height:auto;margin:0 auto}
-.country__words{flex:1 1 400px}
+.country__words{flex:1 1 320px}
 .country__words p{margin:0 0 26px}
 .country dl{margin:0 0 28px}
 .country dl div{display:flex;gap:20px;padding:14px 0;border-top:1px solid var(--line)}
@@ -278,7 +286,7 @@ footer .form-error{color:#ffb98a}
 }
 @media (prefers-reduced-motion:reduce){
 	html{scroll-behavior:auto}
-	.roll,.step,.clap{animation:none}
+	.roll,.step,.clap,.pin.drop{animation:none}
 	.tile img{transition:none}
 	.tile:hover img{transform:none}
 }

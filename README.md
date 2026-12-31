@@ -10,6 +10,10 @@ The WordPress theme for [reginasreel.com](https://reginasreel.com). Classic PHP,
 4. Appearance > Themes > Regina's Reel > **Live Preview**. The map page only exists after switching on, so it won't open in the preview.
 5. Happy? Press **Activate**. Then clear the cache: Performance > Purge All Caches (W3 Total Cache). To go back, activate Astra again. Posts, pages and photos are not touched either way.
 
+## Getting a new version
+
+WP Pusher > Themes > Regina's Reel > Update theme, then Performance > Purge All Caches.
+
 ## Changing things without code
 
 | To change | Go to |

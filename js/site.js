@@ -20,6 +20,14 @@
 				el.classList.add('is-on');
 				if (el.tagName === 'A') { el.setAttribute('aria-current', 'true'); }
 			});
+			var pin = map.querySelector('.pin');
+			var at = map.querySelector('.names [data-c="' + id + '"]');
+			if (pin && at) {
+				pin.style.cssText = at.getAttribute('data-at');
+				pin.classList.remove('drop');
+				pin.getBoundingClientRect(); // Lets the drop play again.
+				pin.classList.add('drop');
+			}
 			var img = panel.querySelector('image[data-href]');
 			if (img) { img.setAttribute('href', img.getAttribute('data-href')); img.removeAttribute('data-href'); }
 			panel.classList.add('is-on');

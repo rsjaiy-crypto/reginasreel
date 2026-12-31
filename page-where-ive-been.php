@@ -29,6 +29,7 @@ foreach ( $rr_world['c'] as $rr_c ) {
 		<div class="wrap" style="padding-top:44px;padding-bottom:54px">
 			<?php rr_tape( 'Where I’ve been', 'clamp(24px, 3.3vw, 46px)', 'h1', -1.5, 'margin:0 0 14px;text-align:center', 'o' ); ?>
 			<p style="margin:0 auto 30px;max-width:34em;text-align:center;font-size:18px"><?php echo count( $rr_all ) > 1 ? (int) count( $rr_all ) . ' countries so far. ' : ''; ?>Pick a country for one little moment, plus what I read, what I played and where I stayed.</p>
+			<div class="globe">
 			<svg class="world" viewBox="0 0 <?php echo (int) $rr_world['w'] . ' ' . (int) $rr_world['h']; ?>" role="img" aria-label="World map with the countries Regina has visited in orange">
 				<path d="<?php echo esc_attr( $rr_base ); ?>" fill="#3a2f27"/>
 				<?php foreach ( $rr_world['c'] as $rr_c ) : ?>
@@ -42,9 +43,21 @@ foreach ( $rr_world['c'] as $rr_c ) {
 					<?php if ( ! empty( $rr_c['small'] ) ) : ?><circle class="c<?php echo $rr_on; ?>" data-c="<?php echo esc_attr( $rr_c['id'] ); ?>" cx="<?php echo (float) $rr_c['x']; ?>" cy="<?php echo (float) $rr_c['y']; ?>" r="6"/><?php endif; ?>
 				<?php endforeach; ?>
 			</svg>
-			<nav class="chips" aria-label="Countries">
+			<?php
+			$rr_at = [];
+			foreach ( $rr_world['c'] as $rr_c ) {
+				if ( isset( $rr_all[ $rr_c['id'] ] ) ) {
+					$rr_at[ $rr_c['id'] ] = 'left:' . round( 100 * $rr_c['x'] / $rr_world['w'], 2 ) . '%;top:' . round( 100 * $rr_c['y'] / $rr_world['h'], 2 ) . '%';
+				}
+			}
+			?>
+			<?php if ( $rr_first ) : ?>
+				<svg class="pin" viewBox="0 0 30 42" aria-hidden="true" style="<?php echo esc_attr( $rr_at[ $rr_first ] ?? '' ); ?>"><path d="M15 1C7.3 1 1 7.2 1 14.9 1 25 15 41 15 41s14-16 14-26.1C29 7.2 22.7 1 15 1z" fill="#fff8f3" stroke="#0b0806" stroke-width="2"/><circle cx="15" cy="15" r="5.5" fill="#d95a00"/></svg>
+			<?php endif; ?>
+			</div>
+			<nav class="names" aria-label="Countries">
 				<?php foreach ( $rr_chips as $rr_c ) : ?>
-					<a href="#<?php echo esc_attr( $rr_c['id'] ); ?>" data-c="<?php echo esc_attr( $rr_c['id'] ); ?>"<?php echo $rr_c['id'] === $rr_first ? ' class="is-on" aria-current="true"' : ''; ?>><?php echo esc_html( $rr_c['name'] ); ?></a>
+					<a href="#<?php echo esc_attr( $rr_c['id'] ); ?>" data-c="<?php echo esc_attr( $rr_c['id'] ); ?>" data-at="<?php echo esc_attr( $rr_at[ $rr_c['id'] ] ?? '' ); ?>"<?php echo $rr_c['id'] === $rr_first ? ' class="is-on" aria-current="true"' : ''; ?>><span><?php echo esc_html( $rr_c['name'] ); ?></span></a>
 				<?php endforeach; ?>
 			</nav>
 		</div>
@@ -88,6 +101,7 @@ foreach ( $rr_world['c'] as $rr_c ) {
 						<p style="margin:0;font-weight:600;color:#b84300">Guide coming soon</p>
 					<?php endif; ?>
 				</div>
+				<?php if ( $rr_c['snap'] ) : ?><div class="snap"><img loading="lazy" src="<?php echo esc_url( $rr_c['snap'] ); ?>" alt="Another moment in <?php echo esc_attr( $rr_c['name'] ); ?>"></div><?php endif; ?>
 			</section>
 		<?php endforeach; ?>
 	</div>

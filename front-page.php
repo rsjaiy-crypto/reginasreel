@@ -68,11 +68,11 @@ get_header();
 <div style="display: flex; flex-wrap: wrap; gap: 24px">
 <a class="tile" href="<?php echo esc_url( home_url( '/ultimate-2-week-bali-itinerary/' ) ); ?>" style="flex: 1.9 1 320px; position: relative; height: 460px; overflow: hidden; color: #ffffff">
 <img loading="lazy" src="<?php echo esc_url( rr_img( 'bali' ) ); ?>" alt="Regina in a green leaf print dress watching the sunset over the water in Indonesia" style="width: 100%; height: 100%; object-fit: cover; object-position: 80% 50%">
-<span style="position: absolute; left: 0; bottom: 0; background: #0b0806; padding: 12px 24px; font-family: Oranienbaum, serif; font-size: 30px; line-height: 1.2">Bali</span>
+<span class="place-name"><?php rr_tape( 'Bali', 'clamp(22px, 2vw, 28px)', 'span', -2.5 ); ?></span>
 </a>
 <a class="tile" href="<?php echo esc_url( home_url( '/3-reasons-you-must-visit-seville-spain/' ) ); ?>" style="flex: 1.45 1 300px; position: relative; height: 460px; overflow: hidden; color: #ffffff">
 <img loading="lazy" src="<?php echo esc_url( rr_img( 'seville' ) ); ?>" alt="Regina walking along the Setas viewpoint in Seville at golden hour" style="width: 100%; height: 100%; object-fit: cover; object-position: 55% 50%">
-<span style="position: absolute; left: 0; bottom: 0; background: #0b0806; padding: 12px 24px; font-family: Oranienbaum, serif; font-size: 30px; line-height: 1.2">Seville</span>
+<span class="place-name"><?php rr_tape( 'Seville', 'clamp(22px, 2vw, 28px)', 'span', 2 ); ?></span>
 </a>
 <nav aria-label="Destinations by continent" style="flex: 1 1 230px; display: flex; flex-direction: column; justify-content: space-between; font-family: Oranienbaum, serif; font-size: 27px; line-height: 1.2">
 <?php foreach ( rr_continents() as $rr_slug => $rr_name ) : ?>

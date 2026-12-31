@@ -73,7 +73,7 @@ add_action( 'admin_menu', function () {
 } );
 
 add_action( 'admin_enqueue_scripts', function ( $hook ) {
-	if ( 'toplevel_page_the-reel' === $hook || in_array( $hook, [ 'term.php', 'edit-tags.php' ], true ) ) {
+	if ( 'toplevel_page_the-reel' === $hook || 'rr_country' === get_current_screen()->post_type || in_array( $hook, [ 'term.php', 'edit-tags.php' ], true ) ) {
 		wp_enqueue_media();
 		wp_enqueue_script( 'rr-admin', get_template_directory_uri() . '/js/admin.js', [ 'jquery' ], filemtime( get_template_directory() . '/js/admin.js' ), true );
 	}
