@@ -162,7 +162,7 @@ function rr_countries() {
  * and only adds countries that aren't there yet.
  */
 function rr_seed_countries() {
-	if ( (int) get_option( 'rr_seeded' ) >= 2 ) {
+	if ( (int) get_option( 'rr_seeded' ) >= 3 ) {
 		return;
 	}
 	$first = [
@@ -214,7 +214,21 @@ function rr_seed_countries() {
 			update_post_meta( $post, 'rr_' . $key, $v );
 		}
 	}
-	update_option( 'rr_seeded', 2 );
+	// Steph's own words, only where the box is still empty.
+	$moments = [
+		'peru'      => 'Peru is my favourite. The landscape is vast and it never stops changing: desert, then coast, then the Amazon. The people are so kind, and the food! Ceviche, causa, lomo saltado and a pisco sour. It’s criminally underrated as a food capital of the world, and I really wish more people knew.',
+		'mexico'    => 'Mexico is just good vibes. It’s vibrant, it’s fun, there’s always something to do and the food is amazing. It’s even better once you’ve made friends there.',
+		'colombia'  => 'Colombians are some of the warmest people I’ve come across. Kind, joyful and so soulful. I went to Comuna 13, went clubbing with the locals and just had fun. People used to be scared to come here. I found amazing food and a country full of colour.',
+		'argentina' => 'I didn’t really love Argentina, if I’m honest with you. But I did love Iguazu Falls. It makes you see yourself as small and insignificant, really and truly, and it’s beautiful. This was my first introduction to Latin America, and Iguazu showed me the warmth I didn’t get from Buenos Aires.',
+		'thailand'  => 'The land of smiles, and a nomad’s paradise. I was up north in Chiang Mai, which has amazing temples and is great for artisans. Go to Baan Kang Wat, an artists’ village where you can eat, wander and even make your own book.',
+	];
+	foreach ( get_posts( [ 'post_type' => 'rr_country', 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids' ] ) as $p ) {
+		$id = get_post_meta( $p, 'rr_id', true );
+		if ( isset( $moments[ $id ] ) && ! get_post_meta( $p, 'rr_moment', true ) ) {
+			update_post_meta( $p, 'rr_moment', $moments[ $id ] );
+		}
+	}
+	update_option( 'rr_seeded', 3 );
 }
 // Catches a theme update as well as a first switch-on.
 add_action( 'admin_init', 'rr_seed_countries' );
