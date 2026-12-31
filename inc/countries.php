@@ -163,7 +163,7 @@ function rr_countries() {
  * and only adds countries that aren't there yet.
  */
 function rr_seed_countries() {
-	if ( (int) get_option( 'rr_seeded' ) >= 5 ) {
+	if ( (int) get_option( 'rr_seeded' ) >= 6 ) {
 		return;
 	}
 	$first = [
@@ -225,7 +225,8 @@ function rr_seed_countries() {
 	];
 	$old_colombia = 'Colombians are some of the warmest people I’ve come across. Kind, joyful and so soulful. I went to Comuna 13, went clubbing with the locals and just had fun. People used to be scared to come here. I found amazing food and a country full of colour.';
 	$more = [
-		'vietnam' => [ 'read' => 'Truth or Dare by Danielle Allen, the book that got me reading again' ],
+		'vietnam' => [ 'read' => 'Truth or Dare by Danielle Allen, the book that got me reading again', 'played' => 'Sounds of Pessin, the playlist we made in Hanoi', 'play_url' => 'https://open.spotify.com/playlist/7t5h8OC0REsQayhDlGKuOx' ],
+		'greece'  => [ 'played' => 'Shakin Ass on a Yacht', 'play_url' => 'https://open.spotify.com/playlist/4kMvlXMInuCzrgkBMq2VdR' ],
 		'morocco' => [ 'played' => 'Sahara Vibes, my desert playlist', 'play_url' => 'https://open.spotify.com/playlist/4XxBobb3x7GJbTPCN2YPqe' ],
 		'nigeria' => [ 'played' => 'Hall party', 'play_url' => 'https://open.spotify.com/playlist/188jM1Pf6I3fJ1PkdElAW3' ],
 		'germany' => [ 'played' => 'Berlin Carnival', 'play_url' => 'https://open.spotify.com/playlist/4PZfSrRCJHtKOWPRd0AXp2' ],
@@ -238,10 +239,12 @@ function rr_seed_countries() {
 			update_post_meta( $p, 'rr_moment', $moments[ $id ] );
 		}
 		// Skip the lot if she has written her own, so a link never sits on the wrong words.
-		$first_key = array_key_first( $more[ $id ] ?? [] );
-		if ( $first_key && ! get_post_meta( $p, 'rr_' . $first_key, true ) ) {
-			foreach ( $more[ $id ] as $key => $v ) {
-				update_post_meta( $p, 'rr_' . $key, $v );
+		foreach ( [ [ 'read' ], [ 'played', 'play_url' ] ] as $set ) {
+			if ( ! isset( $more[ $id ][ $set[0] ] ) || get_post_meta( $p, 'rr_' . $set[0], true ) || ( isset( $set[1] ) && get_post_meta( $p, 'rr_' . $set[1], true ) ) ) {
+				continue;
+			}
+			foreach ( $set as $key ) {
+				update_post_meta( $p, 'rr_' . $key, $more[ $id ][ $key ] );
 			}
 		}
 	}
@@ -251,7 +254,7 @@ function rr_seed_countries() {
 		$saved['spotify'] = 'https://open.spotify.com/playlist/3bBZxK3XIam2SzwH94oRIP';
 		update_option( 'rr_options', $saved );
 	}
-	update_option( 'rr_seeded', 5 );
+	update_option( 'rr_seeded', 6 );
 }
 // Catches a theme update as well as a first switch-on.
 add_action( 'admin_init', 'rr_seed_countries' );
