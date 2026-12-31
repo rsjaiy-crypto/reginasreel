@@ -46,7 +46,7 @@ Between the Lines | My reading retreats. | https://jaiyejourneys.com/between-the
 Read, Played, Stayed | Other people’s stories, told through a book, a song and a place. | https://reginajaiy.substack.com
 Creative work | UGC, voice work, producing and creative direction. | https://reginajaiy.my.canva.site/ugc',
 	'author_bio' => 'British-Nigerian and born and raised in London, Regina became fully nomadic in 2023. With a background in media, fashion, and production, she’s been capturing stories through pictures and videos for years.',
-	'spotify' => 'https://open.spotify.com/playlist/5kTjk9L78IZjLviMNOh2D5',
+	'spotify' => 'https://open.spotify.com/playlist/3bBZxK3XIam2SzwH94oRIP',
 	'destinations' => 'peru
 morocco
 london

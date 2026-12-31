@@ -23,6 +23,7 @@ function rr_country_fields() {
 		'moment'     => [ 'One little moment you still think about', 'area' ],
 		'read'       => [ 'Read (the book you had with you)', 'text' ],
 		'played'     => [ 'Played (the song that takes you back)', 'text' ],
+		'play_url'   => [ 'Link for what you played (optional, a song or playlist)', 'url' ],
 		'stayed'     => [ 'Stayed (where you stayed)', 'text' ],
 		'stay_url'   => [ 'Link for where you stayed (optional, can be an affiliate link)', 'url' ],
 		'guide_text' => [ 'Guide button wording (optional)', 'text' ],
@@ -162,7 +163,7 @@ function rr_countries() {
  * and only adds countries that aren't there yet.
  */
 function rr_seed_countries() {
-	if ( (int) get_option( 'rr_seeded' ) >= 3 ) {
+	if ( (int) get_option( 'rr_seeded' ) >= 4 ) {
 		return;
 	}
 	$first = [
@@ -222,13 +223,31 @@ function rr_seed_countries() {
 		'argentina' => 'I didn’t really love Argentina, if I’m honest with you. But I did love Iguazu Falls. It makes you see yourself as small and insignificant, really and truly, and it’s beautiful. This was my first introduction to Latin America, and Iguazu showed me the warmth I didn’t get from Buenos Aires.',
 		'thailand'  => 'The land of smiles, and a nomad’s paradise. I was up north in Chiang Mai, which has amazing temples and is great for artisans. Go to Baan Kang Wat, an artists’ village where you can eat, wander and even make your own book.',
 	];
+	$more = [
+		'vietnam' => [ 'read' => 'Truth or Dare by Danielle Allen, the book that got me reading again' ],
+		'morocco' => [ 'played' => 'Sahara Vibes, my desert playlist', 'play_url' => 'https://open.spotify.com/playlist/4XxBobb3x7GJbTPCN2YPqe' ],
+		'spain'   => [ 'played' => 'SEVILLA, my playlist from living there', 'play_url' => 'https://open.spotify.com/playlist/5F6sszhxyN8OvkY8mPHU6h' ],
+	];
 	foreach ( get_posts( [ 'post_type' => 'rr_country', 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids' ] ) as $p ) {
 		$id = get_post_meta( $p, 'rr_id', true );
 		if ( isset( $moments[ $id ] ) && ! get_post_meta( $p, 'rr_moment', true ) ) {
 			update_post_meta( $p, 'rr_moment', $moments[ $id ] );
 		}
+		// Skip the lot if she has written her own, so a link never sits on the wrong words.
+		$first_key = array_key_first( $more[ $id ] ?? [] );
+		if ( $first_key && ! get_post_meta( $p, 'rr_' . $first_key, true ) ) {
+			foreach ( $more[ $id ] as $key => $v ) {
+				update_post_meta( $p, 'rr_' . $key, $v );
+			}
+		}
 	}
-	update_option( 'rr_seeded', 3 );
+	// Her new playlist, if Settings was already saved with the old one.
+	$saved = get_option( 'rr_options' );
+	if ( is_array( $saved ) && false !== strpos( (string) ( $saved['spotify'] ?? '' ), '5kTjk9L78IZjLviMNOh2D5' ) ) {
+		$saved['spotify'] = 'https://open.spotify.com/playlist/3bBZxK3XIam2SzwH94oRIP';
+		update_option( 'rr_options', $saved );
+	}
+	update_option( 'rr_seeded', 4 );
 }
 // Catches a theme update as well as a first switch-on.
 add_action( 'admin_init', 'rr_seed_countries' );
