@@ -36,6 +36,16 @@ function rr_settings_fields() {
 			'popular'      => [ 'Popular searches', 'area', $two . ' Order: name | link' ],
 			'destinations' => [ 'Destination cards, in order', 'area', 'One category slug per line, such as peru. A place shows once its category exists. Its photo is set in Posts > Categories.' ],
 		],
+		'Plan with me page' => [
+			'plan_intro'     => [ 'Intro', 'area' ],
+			'plan_hotel_url' => [ '“Book a hotel with me” link', 'url' ],
+			'plan_trip_url'  => [ '“Plan my whole trip” link', 'url' ],
+			'plan_two'       => [ 'Two ways to book: the line under it', 'area' ],
+			'plan_me'        => [ 'Book with me', 'area', 'One point per line.' ],
+			'plan_diy'       => [ 'Book it yourself', 'area', 'One point per line.' ],
+			'plan_steps'     => [ 'How it works', 'area', $two . ' Order: label | what happens' ],
+			'plan_qa'        => [ 'Good questions', 'area', $two . ' Order: question | answer' ],
+		],
 		'Quick facts' => [
 			'dollar_rate' => [ 'US dollars to the pound', 'text', 'Used to show rough dollars beside your pound prices in Quick facts. Check it a few times a year. Empty turns the dollars off.' ],
 		],

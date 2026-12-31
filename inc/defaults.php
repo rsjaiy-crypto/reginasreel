@@ -66,6 +66,27 @@ Seville | /3-reasons-you-must-visit-seville-spain/
 Marrakech | /is-marrakech-worth-visiting/
 Osaka | /9-fun-things-to-do-in-osaka-that-arent-just-eating/',
 	'disclosure' => 'Links marked * are ads. I earn commission if you book or buy through them, at no extra cost to you.',
+	'plan_intro' => 'Been reading and thinking, “Steph, just sort it for me”? I can! I’m a travel advisor with Fora, and I book through my company, The Jaiye Concierge. Send me one hotel or hand me the whole trip.',
+	'plan_two' => 'You’ll see both options on my hotel posts. Neither one is wrong. It depends on what you want.',
+	'plan_me' => 'Extras at a lot of hotels, such as breakfast or hotel credit
+I speak to the hotel before you arrive
+You have a real person to message if something goes wrong
+<strong>Best for:</strong> special trips, nicer hotels, and anyone who’s tired of having 14 tabs open',
+	'plan_diy' => 'You book it on Booking.com in a few minutes
+Good for hostels, guesthouses and one-night stops
+Changes and problems go through them, not me
+<strong>Best for:</strong> tight budgets, last-minute stays, and people who love the planning part',
+	'plan_steps' => 'Tell me | Fill in a short form with where, when, who’s coming and what you’d like to spend. If you already have a hotel in mind, put it in.
+I look | I check what’s available and which extras you’d get, then send you the options.
+You choose | Happy? I book it. Not happy? Tell me, and I’ll look again.
+You go | I’m on hand before and during your trip, so you can get on with enjoying it.',
+	'plan_qa' => 'Does it cost more to book with you? | For a hotel, usually not. The hotel pays me commission. If you want me to plan the whole trip, I’ll tell you about any fee before I start.
+Will I definitely get the extras? | It depends on the hotel and the rate, so I’ll tell you what’s included before you book. Room upgrades are never a promise.
+Do you earn from the Booking.com links too? | On some of them, yes. Those have a * next to them, and it costs you nothing extra.
+I’m not in the UK. Can you still help? | Yes! Wherever you are, send me the form.
+What if I’ve already booked? | Message me before you change anything. I can’t always take a booking over, but I’ll tell you honestly if it’s worth trying.',
+	'plan_hotel_url' => 'https://secure.foratravel.com/intake/the-jaiye-concierge/14NiUywgQ7',
+	'plan_trip_url' => 'https://secure.foratravel.com/intake/the-jaiye-concierge/u0EhQCy0A5',
 	'dollar_rate' => '1.28', // 23 December 2026.
 	'ad_sites' => 'trips.foratravel.com
 booking.com

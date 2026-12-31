@@ -361,5 +361,29 @@ form.search button{border:0;border-radius:999px;background:var(--orange);color:v
 	.tile img{transition:none}
 	.tile:hover img{transform:none}
 }
+/* Plan with me */
+.plan__top .split__pic img{object-position:50% 78%}
+.plan__top h1{margin:0 0 22px;font-size:inherit;line-height:1}
+.plan__two{background:var(--orange)}
+.plan__two .wrap{padding-top:76px;padding-bottom:84px}
+.plan__lead{margin:16px auto 34px;text-align:center;font-size:18px;max-width:34em}
+.plan__cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:26px;max-width:1000px;margin:0 auto}
+.plan__card{background:var(--cream);padding:34px clamp(24px,3vw,38px)}
+.plan__card h3{margin:0 0 14px;font:400 34px/1.1 var(--serif)}
+.plan__card ul{margin:0;padding:0;list-style:none;font-size:17px;line-height:1.55}
+.plan__card li{padding:12px 0;border-top:1px solid var(--line)}
+.plan__how{padding-top:92px;padding-bottom:92px}
+.plan__how ol{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:34px 36px}
+.plan__how p{margin:14px 0 0;font-size:17px;line-height:1.6}
+.plan__qa{background:var(--cream)}
+.plan__qa .wrap{display:flex;flex-wrap:wrap;gap:44px 80px;padding-top:88px;padding-bottom:92px;align-items:flex-start}
+.plan__pic{flex:1 1 300px}
+.plan__pic img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.plan__qs{flex:1.7 1 440px;min-width:0}
+.plan__qs h3{margin:26px 0 6px;font:400 26px/1.2 var(--serif)}
+.plan__qs p{margin:0;font-size:17px;line-height:1.6}
+.plan__end{text-align:center;padding-top:88px;padding-bottom:92px}
+.plan__end .split__go{justify-content:center;margin:26px 0 22px}
+.plan__end p{margin:0;font-size:17px}
 @media print{.top nav,.top__social,.foot,.author,.more,.toc,.split__go{display:none}}
 .country:focus{outline:0}
