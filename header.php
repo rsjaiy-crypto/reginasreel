@@ -12,6 +12,11 @@ $rr_items = [
 	'About'        => rr_url( 'about' ),
 	'Contact'      => rr_url( 'contact' ),
 ];
+// Shows by itself once the page is published.
+$rr_plan = get_page_by_path( 'plan-with-me' );
+if ( $rr_plan && 'publish' === $rr_plan->post_status ) {
+	$rr_items = array_slice( $rr_items, 0, 3 ) + [ 'Plan with me' => rr_url( 'plan-with-me' ) ] + $rr_items;
+}
 $rr_here  = is_page() ? get_permalink() : '';
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>

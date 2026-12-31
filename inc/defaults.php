@@ -72,18 +72,18 @@ Osaka | /9-fun-things-to-do-in-osaka-that-arent-just-eating/',
 I speak to the hotel before you arrive
 You have a real person to message if something goes wrong
 <strong>Best for:</strong> special trips, nicer hotels, and anyone who’s tired of having 14 tabs open',
-	'plan_diy' => 'You book it on Booking.com in a few minutes
-Good for hostels, guesthouses and one-night stops
+	'plan_diy' => 'You book it on Booking.com, Airbnb or wherever you like
+Good for hostels, apartments and one-night stops
 Changes and problems go through them, not me
 <strong>Best for:</strong> tight budgets, last-minute stays, and people who love the planning part',
 	'plan_steps' => 'Tell me | Fill in a short form with where, when, who’s coming and what you’d like to spend. If you already have a hotel in mind, put it in.
 I look | I check what’s available and which extras you’d get, then send you the options.
 You choose | Happy? I book it. Not happy? Tell me, and I’ll look again.
 You go | I’m on hand before and during your trip, so you can get on with enjoying it.',
-	'plan_qa' => 'Does it cost more to book with you? | For a hotel, usually not. The hotel pays me commission. If you want me to plan the whole trip, I’ll tell you about any fee before I start.
+	'plan_qa' => 'Does it cost more to book with you? | For a hotel, not usually. The hotel pays me commission. If you want me to plan the whole trip, there’s a planning fee. It starts from $350 (about £275) and depends on what you’re after, and I’ll tell you the exact fee before I start.
 Will I definitely get the extras? | It depends on the hotel and the rate, so I’ll tell you what’s included before you book. Room upgrades are never a promise.
-Do you earn from the Booking.com links too? | On some of them, yes. Those have a * next to them, and it costs you nothing extra.
-I’m not in the UK. Can you still help? | Yes! Wherever you are, send me the form.
+Do you earn anything if I book it myself? | If you use one of my links with a * next to it, yes. It costs you nothing extra.
+I’m not in the UK. Can you still help? | Yes! My clients are all over the world. Wherever you are, send me the form.
 What if I’ve already booked? | Message me before you change anything. I can’t always take a booking over, but I’ll tell you honestly if it’s worth trying.',
 	'plan_hotel_url' => 'https://secure.foratravel.com/intake/the-jaiye-concierge/14NiUywgQ7',
 	'plan_trip_url' => 'https://secure.foratravel.com/intake/the-jaiye-concierge/u0EhQCy0A5',
