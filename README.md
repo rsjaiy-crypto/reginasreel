@@ -21,7 +21,7 @@ The WordPress theme for [reginasreel.com](https://reginasreel.com). Classic PHP,
 | Which destinations show | The Reel > Settings > Destination cards |
 | Affiliate line, tick lists, Pinterest button on a post | The "Regina's Reel" box beside the post |
 
-A place appears on Destinations when its slug is in the settings list and the category exists. London is already in the list, so it appears once there is a category with the slug `london` under Europe > United Kingdom.
+A place without its own card or photo shows the "Coming Soon" card with its name underneath. A place appears on Destinations when its slug is in the settings list and the category exists. London is already in the list, so it appears once there is a category with the slug `london` under Europe > United Kingdom.
 
 ## After switching on
 

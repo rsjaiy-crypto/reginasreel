@@ -54,7 +54,12 @@ indonesia
 japan
 spain
 colombia
-mexico',
+mexico
+vietnam
+thailand
+argentina
+portugal
+turkey',
 	'popular' => 'Bali | /ultimate-travel-guide-to-bali/
 Seville | /3-reasons-you-must-visit-seville-spain/
 Marrakech | /is-marrakech-worth-visiting/

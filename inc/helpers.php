@@ -187,25 +187,24 @@ function rr_destination_picture( $term ) {
 	if ( $id && wp_get_attachment_image_url( $id, 'large' ) ) {
 		return [ 'url' => wp_get_attachment_image_url( $id, 'large' ), 'written' => false ];
 	}
-	// These five already have the country name handwritten on them.
-	if ( in_array( $term->slug, [ 'morocco', 'indonesia', 'spain', 'colombia', 'peru' ], true ) ) {
+	// Steph's own cards, with the name handwritten on the photo.
+	if ( file_exists( get_template_directory() . '/assets/img/c_' . $term->slug . '.jpg' ) ) {
 		return [ 'url' => rr_img( 'c_' . $term->slug ), 'written' => true ];
 	}
-	if ( 'japan' === $term->slug ) {
-		return [ 'url' => rr_img( 'osaka' ), 'written' => false ];
-	}
-	return [ 'url' => '', 'written' => false ];
+	// No photo yet: her "Coming Soon" card, with the place named underneath.
+	return [ 'url' => rr_img( 'c_soon' ), 'written' => true, 'soon' => true ];
 }
 
 /** A destination card with the country name across the photo. */
 function rr_destination_card( $term, $basis = '28%', $label = true ) {
 	$pic       = rr_destination_picture( $term );
 	$continent = rr_term_continent( $term );
+	$soon      = ! empty( $pic['soon'] );
 	?>
 	<a class="tile dest" href="<?php echo esc_url( get_term_link( $term ) ); ?>" style="flex-basis:<?php echo esc_attr( $basis ); ?>">
 		<span class="dest__pic">
 			<?php if ( $pic['url'] ) : ?>
-				<img src="<?php echo esc_url( $pic['url'] ); ?>" alt="<?php echo $pic['written'] ? esc_attr( $term->name ) : ''; ?>" loading="lazy">
+				<img src="<?php echo esc_url( $pic['url'] ); ?>" alt="<?php echo $pic['written'] ? esc_attr( $term->name . ( $soon ? ', coming soon' : '' ) ) : ''; ?>" loading="lazy">
 			<?php endif; ?>
 			<?php if ( ! $pic['written'] ) : ?>
 				<?php if ( $pic['url'] ) : ?><span class="dest__tint"></span><?php endif; ?>
@@ -213,7 +212,7 @@ function rr_destination_card( $term, $basis = '28%', $label = true ) {
 			<?php endif; ?>
 		</span>
 		<?php if ( $label && $continent ) : ?>
-			<span class="dest__where"><?php echo esc_html( $continent->name ); ?></span>
+			<span class="dest__where"><?php echo esc_html( $soon ? $term->name : $continent->name ); ?></span>
 		<?php endif; ?>
 	</a>
 	<?php

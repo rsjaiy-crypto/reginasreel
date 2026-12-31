@@ -104,7 +104,7 @@ function rr_archive( $title, $intro = '', $empty = 'Nothing here just yet. It’
 function rr_where_next( $not = 0 ) {
 	$terms = [];
 	foreach ( rr_destination_terms() as $term ) {
-		if ( $term->term_id !== $not && rr_destination_picture( $term )['url'] ) {
+		if ( $term->term_id !== $not && empty( rr_destination_picture( $term )['soon'] ) ) {
 			$terms[] = $term;
 		}
 	}

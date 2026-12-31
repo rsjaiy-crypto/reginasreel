@@ -24,7 +24,16 @@ foreach ( [ 'ultimate-travel-guide-to-bali', 'is-marrakech-worth-visiting', '3-r
 	</section>
 	<section class="wrap" style="padding-top:70px;padding-bottom:96px">
 		<div class="dests">
-			<?php foreach ( rr_destination_terms() as $rr_i => $rr_term ) { rr_destination_card( $rr_term, $rr_i < 2 ? '44%' : '28%' ); } ?>
+			<?php
+			// Two across, then threes, ending in pairs so no card is left on its own.
+			$rr_terms = rr_destination_terms();
+			$rr_n     = count( $rr_terms );
+			$rr_pairs = $rr_n > 4 ? [ 0 => 0, 1 => 4, 2 => 2 ][ ( $rr_n - 2 ) % 3 ] : ( 3 === $rr_n ? -9 : 9 );
+			foreach ( $rr_terms as $rr_i => $rr_term ) {
+				$rr_big = -9 !== $rr_pairs && ( $rr_i < 2 || $rr_i >= $rr_n - $rr_pairs );
+				rr_destination_card( $rr_term, $rr_big ? '44%' : '28%' );
+			}
+			?>
 		</div>
 	</section>
 	<?php if ( $rr_guides ) : ?>
