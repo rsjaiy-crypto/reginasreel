@@ -13,7 +13,9 @@
 get_header();
 $rr_all   = rr_countries();
 $rr_world = rr_world();
-$rr_first = array_key_first( $rr_all );
+$rr_first = array_key_first( $rr_all ); // The one that's open to start with: lowest "Order".
+$rr_chips = $rr_all;
+uasort( $rr_chips, fn( $a, $b ) => strcasecmp( remove_accents( $a['name'] ), remove_accents( $b['name'] ) ) );
 $rr_base  = '';
 foreach ( $rr_world['c'] as $rr_c ) {
 	if ( ! empty( $rr_c['base'] ) && ! isset( $rr_all[ $rr_c['id'] ] ) ) {
@@ -26,7 +28,7 @@ foreach ( $rr_world['c'] as $rr_c ) {
 		<?php rr_strip(); ?>
 		<div class="wrap" style="padding-top:44px;padding-bottom:54px">
 			<?php rr_tape( 'Where I’ve been', 'clamp(24px, 3.3vw, 46px)', 'h1', -1.5, 'margin:0 0 14px;text-align:center', 'o' ); ?>
-			<p style="margin:0 auto 30px;max-width:34em;text-align:center;font-size:18px">Pick a country for one little moment, plus what I read, what I played and where I stayed.</p>
+			<p style="margin:0 auto 30px;max-width:34em;text-align:center;font-size:18px"><?php echo count( $rr_all ) > 1 ? (int) count( $rr_all ) . ' countries so far. ' : ''; ?>Pick a country for one little moment, plus what I read, what I played and where I stayed.</p>
 			<svg class="world" viewBox="0 0 <?php echo (int) $rr_world['w'] . ' ' . (int) $rr_world['h']; ?>" role="img" aria-label="World map with the countries Regina has visited in orange">
 				<path d="<?php echo esc_attr( $rr_base ); ?>" fill="#3a2f27"/>
 				<?php foreach ( $rr_world['c'] as $rr_c ) : ?>
@@ -41,7 +43,7 @@ foreach ( $rr_world['c'] as $rr_c ) {
 				<?php endforeach; ?>
 			</svg>
 			<nav class="chips" aria-label="Countries">
-				<?php foreach ( $rr_all as $rr_c ) : ?>
+				<?php foreach ( $rr_chips as $rr_c ) : ?>
 					<a href="#<?php echo esc_attr( $rr_c['id'] ); ?>" data-c="<?php echo esc_attr( $rr_c['id'] ); ?>"<?php echo $rr_c['id'] === $rr_first ? ' class="is-on" aria-current="true"' : ''; ?>><?php echo esc_html( $rr_c['name'] ); ?></a>
 				<?php endforeach; ?>
 			</nav>

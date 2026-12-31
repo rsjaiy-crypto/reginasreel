@@ -133,7 +133,7 @@ function rr_countries() {
 		$file       = get_template_directory() . '/assets/map/' . $id . '.txt';
 		$c['shape'] = is_readable( $file ) ? (string) file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions
 		if ( ! $c['guide_url'] ) {
-			$term = get_term_by( 'slug', $id, 'category' );
+			$term = get_term_by( 'slug', 'united-arab-emirates' === $id ? 'uae' : $id, 'category' );
 			if ( $term && $term->count > 0 ) {
 				$c['guide_url']  = get_term_link( $term );
 				$c['guide_text'] = $c['guide_text'] ? $c['guide_text'] : 'Your guide to ' . $c['name'];
@@ -146,29 +146,54 @@ function rr_countries() {
 	return $out;
 }
 
-/** The first countries, as in the approved design. Runs once. */
+/**
+ * Everywhere Steph has been, from her Pangea map (December 2026). Runs once,
+ * and only adds countries that aren't there yet.
+ */
 function rr_seed_countries() {
-	if ( get_option( 'rr_seeded' ) ) {
+	if ( (int) get_option( 'rr_seeded' ) >= 2 ) {
 		return;
 	}
 	$first = [
-		'morocco'        => [ 'madrasa', [ 'stayed' => 'Dar Zelda, Marrakech', 'guide_text' => 'Marrakech and the Sahara in 10 days', 'guide_url' => home_url( '/is-marrakech-worth-visiting/' ) ] ],
-		'peru'           => [ '' ],
-		'spain'          => [ 'seville' ],
-		'indonesia'      => [ 'bali' ],
-		'japan'          => [ 'osaka' ],
-		'mexico'         => [ '' ],
-		'colombia'       => [ '' ],
-		'vietnam'        => [ 'bike' ],
-		'france'         => [ 'nice' ],
-		'italy'          => [ '' ],
-		'nigeria'        => [ '' ],
-		'united-states'  => [ '' ],
-		'united-kingdom' => [ '' ],
+		'morocco'              => [ 'madrasa', [ 'stayed' => 'Dar Zelda, Marrakech', 'guide_text' => 'Marrakech and the Sahara in 10 days', 'guide_url' => home_url( '/is-marrakech-worth-visiting/' ) ] ],
+		'peru'                 => [ '' ],
+		'spain'                => [ 'seville' ],
+		'indonesia'            => [ 'bali' ],
+		'japan'                => [ 'osaka' ],
+		'mexico'               => [ '' ],
+		'colombia'             => [ '' ],
+		'vietnam'              => [ 'bike' ],
+		'france'               => [ 'nice' ],
+		'italy'                => [ '' ],
+		'nigeria'              => [ '' ],
+		'united-states'        => [ '' ],
+		'united-kingdom'       => [ '' ],
+		'argentina'            => [ '' ],
+		'brazil'               => [ '' ],
+		'cyprus'               => [ '' ],
+		'denmark'              => [ '' ],
+		'germany'              => [ '' ],
+		'greece'               => [ '' ],
+		'hungary'              => [ '' ],
+		'malaysia'             => [ '' ],
+		'poland'               => [ '' ],
+		'portugal'             => [ '' ],
+		'thailand'             => [ '' ],
+		'turkey'               => [ '' ],
+		'united-arab-emirates' => [ '' ],
+		'uruguay'              => [ '' ],
 	];
+	$have = [];
+	foreach ( get_posts( [ 'post_type' => 'rr_country', 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids' ] ) as $p ) {
+		$have[] = get_post_meta( $p, 'rr_id', true );
+	}
 	$n = 0;
 	foreach ( $first as $id => $c ) {
-		$post = wp_insert_post( [ 'post_type' => 'rr_country', 'post_status' => 'publish', 'post_title' => rr_country_name( $id ), 'menu_order' => ++$n ] );
+		$n++;
+		if ( in_array( $id, $have, true ) || ! rr_country_name( $id ) ) {
+			continue;
+		}
+		$post = wp_insert_post( [ 'post_type' => 'rr_country', 'post_status' => 'publish', 'post_title' => rr_country_name( $id ), 'menu_order' => $n ] );
 		if ( ! $post || is_wp_error( $post ) ) {
 			continue;
 		}
@@ -178,5 +203,7 @@ function rr_seed_countries() {
 			update_post_meta( $post, 'rr_' . $key, $v );
 		}
 	}
-	update_option( 'rr_seeded', 1 );
+	update_option( 'rr_seeded', 2 );
 }
+// Catches a theme update as well as a first switch-on.
+add_action( 'admin_init', 'rr_seed_countries' );

@@ -27,5 +27,5 @@ A place without its own card or photo shows the "Coming Soon" card with its name
 
 - Add the Klaviyo public ID and the list ID for The BTS Reel List. Until then sign-ups are kept in Messages.
 - Paste the Stay22 and Travelpayouts code into The Reel > Settings.
-- Check the first 13 countries are right.
+- The map starts with Steph's 27 countries. Add photos and moments in The Reel > Countries.
 - Map data is from Natural Earth (public domain). Fonts are under the SIL Open Font Licence.
