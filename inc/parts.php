@@ -30,8 +30,12 @@ function rr_category_circles() {
 function rr_instagram() {
 	$code = trim( (string) rr_opt( 'instagram_shortcode' ) );
 	if ( $code && preg_match( '/^\[([\w-]+)/', $code, $m ) && shortcode_exists( $m[1] ) ) {
-		echo do_shortcode( $code ); // phpcs:ignore WordPress.Security.EscapeOutput
-		return;
+		$feed = do_shortcode( $code );
+		// Smash Balloon prints an empty box when Instagram sends nothing. Show the photos then.
+		if ( trim( $feed ) && ( false === strpos( $feed, 'sb_instagram' ) || false !== strpos( $feed, 'sbi_item' ) ) ) {
+			echo $feed; // phpcs:ignore WordPress.Security.EscapeOutput
+			return;
+		}
 	}
 	echo '<div class="gram">';
 	foreach ( [ 'kit' => '45% 50%', 'group' => '60% 50%', 'seville' => '55% 50%', 'work' => '10% 50%' ] as $key => $pos ) {
