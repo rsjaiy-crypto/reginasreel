@@ -86,7 +86,7 @@ foreach ( $rr_world['c'] as $rr_c ) {
 									<div><dt><?php rr_tape( ucfirst( $rr_key ), '16px', 'span', $rr_turn ); ?></dt><dd><?php
 									$rr_link = [ 'read' => '', 'played' => $rr_c['play_url'], 'stayed' => $rr_c['stay_url'] ][ $rr_key ];
 									if ( $rr_link ) {
-										echo '<a href="' . esc_url( $rr_link ) . '">' . esc_html( $rr_c['stayed'] ) . '</a>';
+										echo '<a href="' . esc_url( $rr_link ) . '">' . esc_html( $rr_c[ $rr_key ] ) . '</a>';
 									} else {
 										echo esc_html( $rr_c[ $rr_key ] );
 									}
