@@ -12,6 +12,7 @@ return [
 	'tiktok' => 'https://tiktok.com/@reginajaiy',
 	'pinterest' => 'https://uk.pinterest.com/ReginasReel/',
 	'substack' => 'https://reginajaiy.substack.com',
+	'travel_songs' => 'https://open.spotify.com/playlist/2i6qrcyp00ZTKQQGbBMCYU',
 	'google_map' => 'https://maps.app.goo.gl/o7Ern2B65itjABbh6',
 	'now_playing' => '“Golden” by Jill Scott',
 	'now_reading' => 'A Worthy Love by A.E. Valdez',

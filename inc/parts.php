@@ -40,15 +40,23 @@ function rr_instagram() {
 	echo '</div>';
 }
 
-/** The Spotify playlist, straight from its share link. */
-function rr_spotify() {
-	if ( preg_match( '~open\.spotify\.com/(?:embed/)?(playlist|album|track|show|episode)/(\w+)~', (string) rr_opt( 'spotify' ), $m ) ) {
-		printf(
-			'<iframe title="What Steph is listening to on Spotify" src="https://open.spotify.com/embed/%s/%s" width="100%%" height="352" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture" style="border:0;border-radius:14px;display:block"></iframe>',
-			esc_attr( $m[1] ),
-			esc_attr( $m[2] )
-		);
+/** A Spotify player from a share link. Empty if the link isn't Spotify. */
+function rr_get_spotify( $url, $title, $height = 352 ) {
+	if ( ! preg_match( '~open\.spotify\.com/(?:intl-\w+/)?(?:embed/)?(playlist|album|track|show|episode)/(\w+)~', (string) $url, $m ) ) {
+		return '';
 	}
+	return sprintf(
+		'<iframe class="player" title="%s" src="https://open.spotify.com/embed/%s/%s" width="100%%" height="%d" loading="lazy" allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"></iframe>',
+		esc_attr( $title ),
+		esc_attr( $m[1] ),
+		esc_attr( $m[2] ),
+		(int) $height
+	);
+}
+
+/** The playlist on the About page. */
+function rr_spotify() {
+	echo rr_get_spotify( rr_opt( 'spotify' ), 'What Steph is listening to on Spotify' ); // phpcs:ignore WordPress.Security.EscapeOutput
 }
 
 /** Film holes that roll with the strip (link in bio). */

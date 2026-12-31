@@ -275,7 +275,12 @@ footer .form-error{color:#ffb98a}
 .country dl{margin:0 0 28px}
 .country dl div{display:flex;gap:20px;padding:14px 0;border-top:1px solid var(--line)}
 .country dt{flex:0 0 122px;margin:0}
-.country dd{margin:3px 0 0}
+.country dd{margin:3px 0 0;flex:1;min-width:0}
+.player{display:block;border:0;border-radius:14px}
+.country .player{margin-top:12px}
+.songs{max-width:1140px;margin:0 auto;display:flex;flex-wrap:wrap;gap:30px 60px;align-items:center}
+.songs>div{flex:1 1 320px;min-width:0}
+@media (max-width:640px){.country dl div{flex-wrap:wrap;gap:6px 20px}.country dd{flex-basis:100%}}
 
 @media (max-width:640px){
 	.top{padding-top:20px;justify-content:center;text-align:center}

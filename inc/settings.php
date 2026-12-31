@@ -41,6 +41,7 @@ function rr_settings_fields() {
 			'tiktok'     => [ 'TikTok', 'url' ],
 			'pinterest'  => [ 'Pinterest', 'url' ],
 			'substack'   => [ 'Read, Played, Stayed (Substack)', 'url' ],
+			'travel_songs' => [ 'Songs discovered on my travels (Spotify, on the map page)', 'url' ],
 			'google_map' => [ 'Places I’ve loved (Google Maps)', 'url' ],
 		],
 		'Emails and affiliates' => [

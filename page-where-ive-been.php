@@ -85,7 +85,10 @@ foreach ( $rr_world['c'] as $rr_c ) {
 								<?php if ( $rr_c[ $rr_key ] ) : ?>
 									<div><dt><?php rr_tape( ucfirst( $rr_key ), '16px', 'span', $rr_turn ); ?></dt><dd><?php
 									$rr_link = [ 'read' => '', 'played' => $rr_c['play_url'], 'stayed' => $rr_c['stay_url'] ][ $rr_key ];
-									if ( $rr_link ) {
+									$rr_player = 'played' === $rr_key ? rr_get_spotify( $rr_link, $rr_c['played'] . ', on Spotify', 152 ) : '';
+									if ( $rr_player ) {
+										echo esc_html( $rr_c['played'] ) . $rr_player; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in rr_get_spotify().
+									} elseif ( $rr_link ) {
 										echo '<a href="' . esc_url( $rr_link ) . '">' . esc_html( $rr_c[ $rr_key ] ) . '</a>';
 									} else {
 										echo esc_html( $rr_c[ $rr_key ] );
@@ -106,6 +109,14 @@ foreach ( $rr_world['c'] as $rr_c ) {
 			</section>
 		<?php endforeach; ?>
 	</div>
+
+	<?php $rr_songs = rr_get_spotify( rr_opt( 'travel_songs' ), 'Songs discovered on my travels, on Spotify' ); ?>
+	<?php if ( $rr_songs ) : ?>
+		<section style="background:#fff;padding:76px 24px"><div class="songs">
+			<div><?php rr_tape( 'Songs from my travels', 'clamp(23px, 2.5vw, 35px)', 'h2', -1.2, 'margin:0 0 14px' ); ?><p style="margin:0;font-size:18px">The ones I discovered along the way.</p></div>
+			<div><?php echo $rr_songs; // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
+		</div></section>
+	<?php endif; ?>
 
 	<?php if ( rr_opt( 'google_map' ) ) : ?>
 		<section style="background:#ff7f2a;padding:60px 24px"><div style="max-width:1140px;margin:0 auto;display:flex;flex-wrap:wrap;gap:24px 60px;align-items:center;justify-content:space-between">
