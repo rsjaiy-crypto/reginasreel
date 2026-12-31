@@ -18,7 +18,9 @@ $rr_pin   = get_post_meta( $rr_id, 'rr_pin', true );
 if ( ! $rr_pin && 'packing-list-for-women' === get_post_field( 'post_name', $rr_id ) ) {
 	$rr_pin = 'https://www.pinterest.com/pin/1098104321635545485';
 }
-$rr_by = 'By <a href="' . esc_url( rr_url( 'about' ) ) . '">Regina Stephanie</a>, ' . esc_html( get_the_date( 'j F Y' ) );
+$rr_focus = rr_focus( $rr_id );
+$rr_crop  = '' === $rr_focus ? [] : [ 'style' => 'object-position:50% ' . $rr_focus . '%' ];
+$rr_by = 'By <a href="' . esc_url( rr_url( 'about' ) ) . '">Regina Jaiy</a>, ' . esc_html( get_the_date( 'j F Y' ) );
 ?>
 <main id="main">
 <article>
@@ -32,7 +34,7 @@ $rr_by = 'By <a href="' . esc_url( rr_url( 'about' ) ) . '">Regina Stephanie</a>
 					<?php if ( $rr_pin ) : ?><a class="btn btn--dark" href="<?php echo esc_url( $rr_pin ); ?>">Save it on Pinterest</a><?php endif; ?>
 				</div>
 			</div>
-			<?php if ( has_post_thumbnail() ) : ?><div class="split__pic"><?php the_post_thumbnail( '1536x1536', [ 'sizes' => '(max-width: 860px) 100vw, 50vw', 'loading' => 'eager', 'fetchpriority' => 'high' ] ); ?></div><?php endif; ?>
+			<?php if ( has_post_thumbnail() ) : ?><div class="split__pic"><?php the_post_thumbnail( '1536x1536', [ 'sizes' => '(max-width: 860px) 100vw, 50vw', 'loading' => 'eager', 'fetchpriority' => 'high' ] + $rr_crop ); ?></div><?php endif; ?>
 		</header>
 	<?php else : ?>
 		<header class="post-head">
@@ -46,7 +48,7 @@ $rr_by = 'By <a href="' . esc_url( rr_url( 'about' ) ) . '">Regina Stephanie</a>
 			</nav>
 			<h1><?php the_title(); ?></h1>
 			<p class="by"><?php echo $rr_by; // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
-			<?php if ( has_post_thumbnail() ) : ?><div class="post-head__pic"><?php the_post_thumbnail( '1536x1536', [ 'sizes' => '(max-width: 1240px) 100vw, 1240px', 'loading' => 'eager', 'fetchpriority' => 'high' ] ); ?></div><?php endif; ?>
+			<?php if ( has_post_thumbnail() ) : ?><div class="post-head__pic"><?php the_post_thumbnail( '1536x1536', [ 'sizes' => '(max-width: 1240px) 100vw, 1240px', 'loading' => 'eager', 'fetchpriority' => 'high' ] + $rr_crop ); ?></div><?php endif; ?>
 		</header>
 	<?php endif; ?>
 
@@ -72,7 +74,7 @@ $rr_by = 'By <a href="' . esc_url( rr_url( 'about' ) ) . '">Regina Stephanie</a>
 <section class="author">
 	<div class="author__pic"><img loading="lazy" <?php rr_src( 'portrait' ); ?> alt="Regina in sunglasses and a white shirt against a bright blue wall"></div>
 	<div class="author__words">
-		<?php rr_tape( 'Written by Regina Stephanie', 'clamp(18px, 1.9vw, 27px)', 'h2', -1.2, 'margin:0 0 14px' ); ?>
+		<?php rr_tape( 'Written by Regina Jaiy', 'clamp(18px, 1.9vw, 27px)', 'h2', -1.2, 'margin:0 0 14px' ); ?>
 		<p><?php echo rr_text( rr_opt( 'author_bio' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
 		<a class="btn" href="<?php echo esc_url( rr_url( 'about' ) ); ?>">More about me</a>
 	</div>

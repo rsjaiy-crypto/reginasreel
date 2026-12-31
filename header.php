@@ -24,12 +24,15 @@ $rr_here  = is_page() ? get_permalink() : '';
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <?php wp_head(); ?>
+<noscript><style>.menu-btn{display:none!important}.top__menu{display:block!important}</style></noscript>
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top">
 	<a class="top__name" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php rr_tape( 'Regina’s Reel', 'clamp(21px, 2vw, 27px)', 'span', -1.6, '', 'o' ); ?></a>
+	<button type="button" class="menu-btn" aria-expanded="false" aria-controls="top-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="cross" d="M5 5l14 14M19 5L5 19"/></svg><span>Menu</span></button>
+	<div class="top__menu" id="top-menu">
 	<nav aria-label="Main">
 		<?php if ( has_nav_menu( 'rr-a' ) ) : ?>
 			<?php wp_nav_menu( [ 'theme_location' => 'rr-a', 'container' => '', 'depth' => 1 ] ); ?>
@@ -45,5 +48,6 @@ $rr_here  = is_page() ? get_permalink() : '';
 		<?php foreach ( [ 'instagram' => 'Instagram', 'tiktok' => 'TikTok', 'pinterest' => 'Pinterest' ] as $rr_key => $rr_name ) : ?>
 			<?php if ( rr_opt( $rr_key ) ) : ?><a href="<?php echo esc_url( rr_opt( $rr_key ) ); ?>"><?php echo esc_html( $rr_name ); ?></a><?php endif; ?>
 		<?php endforeach; ?>
+	</div>
 	</div>
 </header>

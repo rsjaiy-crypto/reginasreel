@@ -3,13 +3,24 @@
 	'use strict';
 	document.documentElement.classList.add('js');
 
+	// Menu button on phones and small screens.
+	var menuBtn = document.querySelector('.menu-btn');
+	if (menuBtn) {
+		var top = menuBtn.parentNode;
+		var menu = function (on) { top.classList.toggle('menu-open', on); menuBtn.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+		menuBtn.addEventListener('click', function () { menu(!top.classList.contains('menu-open')); });
+		document.addEventListener('keydown', function (e) {
+			if (e.key === 'Escape' && top.classList.contains('menu-open') && !top.querySelector('.has-drop.is-open')) { menu(false); menuBtn.focus(); }
+		});
+	}
+
 	// Destinations menu: the arrow opens it on phones and with a keyboard.
 	var dropBtn = document.querySelector('.drop-btn');
 	if (dropBtn) {
 		var item = dropBtn.parentNode;
 		var show = function (on) { item.classList.toggle('is-open', on); dropBtn.setAttribute('aria-expanded', on ? 'true' : 'false'); };
 		dropBtn.addEventListener('click', function () { show(!item.classList.contains('is-open')); });
-		if (matchMedia('(hover: hover) and (min-width: 861px)').matches) {
+		if (matchMedia('(hover: hover) and (min-width: 1181px)').matches) {
 			var wait;
 			item.addEventListener('mouseenter', function () { clearTimeout(wait); show(true); });
 			item.addEventListener('mouseleave', function () { wait = setTimeout(function () { show(false); }, 180); });

@@ -10,14 +10,15 @@ get_header();
 <main id="main">
 
 
-<section style="position: relative; min-height: 680px; box-sizing: border-box; padding: 226px 24px 44px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 80px; text-align: center">
-<img fetchpriority="high" <?php rr_src( 'hero', '100vw' ); ?> alt="Steph with her arm raised in a peace sign, looking over the rice terraces in Bali" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 30%">
-<div style="position: absolute; inset: 0; background: rgba(58, 28, 8, 0.42)"></div>
-<div style="position: relative">
+<?php $rr_own = (array) rr_opt( 'photos' ); // Her own pick keeps a plain middle crop. ?>
+<section class="hero<?php echo empty( $rr_own['hero'] ) ? '' : ' hero--own'; ?>">
+<img fetchpriority="high" <?php rr_src( 'hero', '100vw' ); ?> alt="Steph with her arm raised in a peace sign, looking over the rice terraces in Bali">
+<div class="hero__shade"></div>
+<div class="hero__words">
 <p style="margin: 0 0 12px; font-size: 15px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #ffd2b0">Welcome to Regina’s Reel</p>
 <h1 style="margin: 0; font-family: Oranienbaum, serif; font-weight: 400; font-size: clamp(42px, 5.2vw, 76px); line-height: 1.05; color: #ffffff; text-wrap: balance">Swap the rat race for your own pace</h1>
 </div>
-<div style="position: relative; width: 100%; max-width: 600px">
+<div class="hero__find">
 <form action="<?php echo esc_url( home_url( '/' ) ); ?>" style="display: flex; background: #ffffff; border-radius: 999px; padding: 6px">
 <label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Search the blog</label>
 <input id="q" name="s" type="search" placeholder="Where to next?" style="flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; color: #18120e; padding: 0 22px; border-radius: 999px">

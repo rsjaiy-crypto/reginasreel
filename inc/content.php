@@ -44,12 +44,32 @@ function rr_is_affiliate( $post_id ) {
 	return '' === $set ? has_category( 'travel', $post_id ) : '1' === $set;
 }
 
+/** How far down the top photo is cropped, in percent. '' is the usual place. */
+function rr_focus( $post_id ) {
+	$set = get_post_meta( $post_id, 'rr_focus', true );
+	if ( '' !== $set ) {
+		return (int) $set;
+	}
+	$known = [
+		'9-fun-things-to-do-in-osaka-that-arent-just-eating' => 68,
+		'is-marrakech-worth-visiting'                        => 45,
+		'top-3-destinations-remote-year'                     => 62,
+	];
+	return $known[ get_post_field( 'post_name', $post_id ) ] ?? '';
+}
+
 add_action( 'add_meta_boxes_post', function () {
 	add_meta_box( 'rr-post', 'Regina’s Reel', function ( $post ) {
 		wp_nonce_field( 'rr_post', 'rr_post_nonce' );
 		?>
 		<p><label><input type="checkbox" name="rr_checklist" value="1" <?php checked( rr_is_checklist( $post->ID ) ); ?>> Readers can tick off the lists</label></p>
 		<p><label><input type="checkbox" name="rr_affiliate" value="1" <?php checked( rr_is_affiliate( $post->ID ) ); ?>> Star my affiliate links and show the ad line</label></p>
+		<p><label>Top photo: which part to show<br><select name="rr_focus" class="widefat">
+			<?php $rr_now = get_post_meta( $post->ID, 'rr_focus', true ); ?>
+			<?php foreach ( [ '' => 'The usual', '5' => 'The top', '25' => 'Above the middle', '50' => 'The middle', '70' => 'Below the middle', '95' => 'The bottom' ] as $rr_at => $rr_word ) : ?>
+				<option value="<?php echo esc_attr( $rr_at ); ?>" <?php selected( (string) $rr_now, (string) $rr_at ); ?>><?php echo esc_html( $rr_word ); ?></option>
+			<?php endforeach; ?>
+		</select></label></p>
 		<p><label>Pinterest pin link<br><input type="text" name="rr_pin" class="widefat" value="<?php echo esc_attr( get_post_meta( $post->ID, 'rr_pin', true ) ); ?>"></label></p>
 		<?php
 	}, 'post', 'side' );
@@ -60,6 +80,8 @@ add_action( 'save_post_post', function ( $id ) {
 	}
 	update_post_meta( $id, 'rr_checklist', isset( $_POST['rr_checklist'] ) ? '1' : '0' );
 	update_post_meta( $id, 'rr_affiliate', isset( $_POST['rr_affiliate'] ) ? '1' : '0' );
+	$at = sanitize_text_field( wp_unslash( $_POST['rr_focus'] ?? '' ) );
+	update_post_meta( $id, 'rr_focus', is_numeric( $at ) ? (string) min( 100, max( 0, (int) $at ) ) : '' );
 	update_post_meta( $id, 'rr_pin', esc_url_raw( wp_unslash( $_POST['rr_pin'] ?? '' ) ) );
 } );
 
