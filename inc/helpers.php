@@ -31,6 +31,10 @@ function rr_opt( $key ) {
 	if ( 'disclosure' === $key && 0 === strpos( (string) ( $saved[ $key ] ?? '' ), 'This post has affiliate links. If you book' ) ) {
 		unset( $saved[ $key ] );
 	}
+	// The planning fee went up on 31 December 2026. Saved answers still hold the old price.
+	if ( 'plan_qa' === $key && is_string( $saved[ $key ] ?? null ) ) {
+		$saved[ $key ] = str_replace( '$350 (about £275)', '$500 (about £370)', $saved[ $key ] );
+	}
 	if ( is_array( $saved ) && array_key_exists( $key, $saved ) ) {
 		return $saved[ $key ];
 	}
