@@ -13,6 +13,6 @@
 
 ## Quick facts and ad links
 
-- `inc/facts.php`: the form under each post (meta `rr_facts`), the box it draws, and the older hand-built boxes. `[quick_facts]` moves the box. `assets/map/facts.json` only pre-fills the form.
+- `inc/facts.php`: the form under each post (meta `rr_facts`), the box it draws, and the older hand-built boxes. `[quick_facts]` moves the box. `assets/map/facts.json` only pre-fills the form. Pound prices get rough dollars from the `dollar_rate` setting, and plug letters get drawings (`rr_plugs()`).
 - `rr_star_links()` in `inc/content.php` puts a * after links to the sites listed in The Reel > Settings (`ad_sites`). The ad line shows only when a post has one.
 - The Destinations dropdown (`rr_destinations_drop()`) lists every country category with a post.

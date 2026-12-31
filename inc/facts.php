@@ -113,13 +113,68 @@ function rr_locator( $id ) {
 function rr_fact_text( $text ) {
 	$out = [];
 	foreach ( preg_split( '/\R/', trim( $text ) ) as $line ) {
-		$line = preg_replace( '~^([^:<>]{2,28}): (?=\S)~u', '<strong>$1:</strong> ', trim( $line ) );
+		$line = preg_replace( '~^([^:<>]{2,28}): (?=\S)~u', '<strong>$1:</strong> ', rr_add_dollars( trim( $line ) ) );
 		if ( '' !== $line ) {
 			// A pasted link shows as the site's name, not the whole address.
 			$out[] = preg_replace( '~>https?://(?:www\.)?([^/<]+)[^<]*</a>~', '>$1</a>', make_clickable( rr_text( $line ) ) );
 		}
 	}
 	return implode( '<br>', $out );
+}
+
+/** £25 to £40 becomes £25 to £40 ($30 to $50), unless she typed the dollars. */
+function rr_add_dollars( $line ) {
+	$rate = (float) rr_opt( 'dollar_rate' );
+	if ( $rate <= 0 || false !== strpos( $line, '$' ) ) {
+		return $line;
+	}
+	$usd = function ( $n ) use ( $rate ) {
+		$n = (float) str_replace( ',', '', $n ) * $rate;
+		if ( $n < 10 ) {
+			return '$' . number_format( round( $n, 1 ), 2 );
+		}
+		$step = $n < 20 ? 1 : ( $n < 200 ? 5 : ( $n < 2000 ? 10 : 100 ) );
+		return '$' . number_format( round( $n / $step ) * $step );
+	};
+	$num = '((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(?![\d,.]*\d)(?!\s?(?:k|m|bn|million|billion)\b)';
+	return preg_replace_callback(
+		'~£\s?' . $num . '(\+)?(?:(\s*(?:to|-|–|—)\s*)£?\s?' . $num . '(\+)?)?~iu',
+		fn( $m ) => $m[0] . ' (' . $usd( $m[1] ) . ( $m[2] ?? '' ) . ( isset( $m[4] ) ? str_replace( ' ', "\u{a0}", $m[3] ) . $usd( $m[4] ) . ( $m[5] ?? '' ) : '' ) . ')',
+		$line
+	) ?? $line;
+}
+
+/** Pictures of the plugs named in the box: "Type C and F" draws both. */
+function rr_plugs( $text ) {
+	$c    = fn( $x, $y, $r = 2.6 ) => "<circle class=\"prong\" cx=\"$x\" cy=\"$y\" r=\"$r\"/>";
+	$b    = fn( $x, $y, $w, $h, $turn = 0 ) => '<rect class="prong" x="' . ( $x - $w / 2 ) . '" y="' . ( $y - $h / 2 ) . "\" width=\"$w\" height=\"$h\" rx=\".6\"" . ( $turn ? " transform=\"rotate($turn $x $y)\"" : '' ) . '/>';
+	$box  = '<rect x="7" y="7" width="34" height="34" rx="8"/>';
+	$disc = '<circle cx="24" cy="24" r="18"/>';
+	$hex  = '<path d="M13 13h22l8 11-8 11H13L5 24z"/>';
+	$all  = [
+		'A' => '<rect x="8" y="12" width="32" height="24" rx="6"/>' . $b( 18, 24, 2.6, 11 ) . $b( 30, 24, 2.6, 11 ),
+		'B' => $box . $b( 17.5, 19, 2.6, 10 ) . $b( 30.5, 19, 2.6, 10 ) . $c( 24, 32.5, 3 ),
+		'C' => '<path d="M12 15h24l7 9-7 9H12l-7-9z"/>' . $c( 16, 24 ) . $c( 32, 24 ),
+		'D' => $disc . $c( 24, 14, 3.6 ) . $c( 15.5, 29 ) . $c( 32.5, 29 ),
+		'E' => $disc . $c( 16, 26 ) . $c( 32, 26 ) . '<circle class="hole" cx="24" cy="14" r="2.8"/>',
+		'F' => $disc . $c( 16, 24 ) . $c( 32, 24 ) . $b( 24, 7.5, 7, 3 ) . $b( 24, 40.5, 7, 3 ),
+		'G' => '<path d="M11 9h26l4 28a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4z"/>' . $b( 24, 17, 3.6, 9 ) . $b( 15.5, 32, 7, 3.6 ) . $b( 32.5, 32, 7, 3.6 ),
+		'H' => $disc . $c( 15.5, 19 ) . $c( 32.5, 19 ) . $c( 24, 33 ),
+		'I' => $box . $b( 17, 19, 2.6, 10, 30 ) . $b( 31, 19, 2.6, 10, -30 ) . $b( 24, 33, 2.6, 10 ),
+		'J' => $hex . $c( 15, 22 ) . $c( 33, 22 ) . $c( 24, 27 ),
+		'K' => $disc . $c( 16, 21 ) . $c( 32, 21 ) . '<path class="prong" d="M19.5 31h9a4.5 4.5 0 0 1-9 0z"/>',
+		'L' => '<rect x="4" y="16" width="40" height="16" rx="8"/>' . $c( 13, 24 ) . $c( 24, 24 ) . $c( 35, 24 ),
+		'M' => $disc . $c( 24, 14, 4.4 ) . $c( 15, 29, 3.6 ) . $c( 33, 29, 3.6 ),
+		'N' => $hex . $c( 15, 21 ) . $c( 33, 21 ) . $c( 24, 29 ),
+		'O' => $disc . $c( 16, 20 ) . $c( 32, 20 ) . $c( 24, 34 ),
+	];
+	preg_match_all( '~\b[Tt](?:ype|YPE)s?\s+([A-O](?:(?:\s*[,/&]\s*|\s+)(?:(?:and|or)\s+)?[A-O]\b)*)(?![A-Za-z])~', $text, $m );
+	preg_match_all( '~\b[A-O]\b~', implode( ' ', $m[1] ), $m );
+	$html = '';
+	foreach ( array_unique( $m[0] ) as $t ) {
+		$html .= '<span><svg viewBox="0 0 48 48" aria-hidden="true">' . $all[ $t ] . '</svg>Type ' . $t . '</span>';
+	}
+	return $html ? '<div class="plugs">' . $html . '</div>' : '';
 }
 
 /** The box itself, or nothing if the form is empty. */
@@ -143,7 +198,7 @@ function rr_facts_box( $post_id ) {
 	foreach ( $rows as $group => $facts ) {
 		$html .= ( $group ? '<h3>' . esc_html( $group ) . '</h3>' : '' ) . '<dl>';
 		foreach ( $facts as $key => $name ) {
-			$html .= '<div class="fact' . ( mb_strlen( $f[ $key ] ) > 170 ? ' fact--wide' : '' ) . '">' . rr_fact_icon( $key ) . '<dt>' . esc_html( $name ) . '</dt><dd>' . rr_fact_text( $f[ $key ] ) . '</dd></div>';
+			$html .= '<div class="fact' . ( mb_strlen( $f[ $key ] ) > 170 ? ' fact--wide' : '' ) . '">' . rr_fact_icon( $key ) . '<dt>' . esc_html( $name ) . '</dt><dd>' . rr_fact_text( $f[ $key ] ) . ( 'plugs' === $key ? rr_plugs( $f[ $key ] ) : '' ) . '</dd></div>';
 		}
 		$html .= '</dl>';
 	}
@@ -153,6 +208,9 @@ function rr_facts_box( $post_id ) {
 			$html .= '<li>' . rr_fact_text( $tip ) . '</li>';
 		}
 		$html .= '</ul></div>';
+	}
+	if ( preg_match( '~£[^<]*\(\$~u', $html ) ) {
+		$html .= '<p class="facts__date">Dollars are a rough guide, at about $' . esc_html( number_format( (float) rr_opt( 'dollar_rate' ), 2 ) ) . ' to the pound.</p>';
 	}
 	return $html . ( ! empty( $f['checked'] ) ? '<p class="facts__date">Checked ' . esc_html( $f['checked'] ) . '. Rules and prices change, so look again before you go.</p>' : '' ) . '</section>';
 }
@@ -216,7 +274,7 @@ function rr_facts_form( $post ) {
 	}
 	?>
 	<style>#rr-facts label{font-weight:600}#rr-facts .rr-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px 20px}#rr-facts textarea,#rr-facts .rr-full{width:100%;box-sizing:border-box}#rr-facts h4{margin:22px 0 8px;font-size:14px}#rr-facts[data-size=quick] .is-full{display:none}#rr-facts .rr-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}</style>
-	<p>Fill in what you need. Empty boxes don’t show, and an empty form shows nothing. Start a line with “Police:” and that word goes bold. Paste a link and it becomes clickable.</p>
+	<p>Fill in what you need. Empty boxes don’t show, and an empty form shows nothing. Start a line with “Police:” and that word goes bold. Paste a link and it becomes clickable. Type prices in pounds and rough dollars appear beside them. Type “Type C and F” under Plugs and the pictures appear.</p>
 	<p class="rr-bar">
 		<label><input type="radio" name="rr_f[size]" value="quick" <?php checked( 'full' !== $size ); ?>> Quick, for itineraries and small posts</label>
 		<label><input type="radio" name="rr_f[size]" value="full" <?php checked( 'full', $size ); ?>> Ultimate, for big guides</label>

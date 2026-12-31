@@ -36,6 +36,9 @@ function rr_settings_fields() {
 			'popular'      => [ 'Popular searches', 'area', $two . ' Order: name | link' ],
 			'destinations' => [ 'Destination cards, in order', 'area', 'One category slug per line, such as peru. A place shows once its category exists. Its photo is set in Posts > Categories.' ],
 		],
+		'Quick facts' => [
+			'dollar_rate' => [ 'US dollars to the pound', 'text', 'Used to show rough dollars beside your pound prices in Quick facts. Check it a few times a year. Empty turns the dollars off.' ],
+		],
 		'Your links' => [
 			'instagram'  => [ 'Instagram', 'url' ],
 			'tiktok'     => [ 'TikTok', 'url' ],

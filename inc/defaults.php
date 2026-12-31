@@ -66,6 +66,7 @@ Seville | /3-reasons-you-must-visit-seville-spain/
 Marrakech | /is-marrakech-worth-visiting/
 Osaka | /9-fun-things-to-do-in-osaka-that-arent-just-eating/',
 	'disclosure' => 'Links marked * are ads. I earn commission if you book or buy through them, at no extra cost to you.',
+	'dollar_rate' => '1.28', // 23 December 2026.
 	'ad_sites' => 'trips.foratravel.com
 booking.com
 expedia.com
