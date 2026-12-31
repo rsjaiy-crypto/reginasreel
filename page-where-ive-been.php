@@ -110,7 +110,7 @@ foreach ( $rr_world['c'] as $rr_c ) {
 		<?php endforeach; ?>
 	</div>
 
-	<?php $rr_songs = rr_get_spotify( rr_opt( 'travel_songs' ), 'Songs discovered on my travels, on Spotify' ); ?>
+	<?php $rr_songs = rr_get_spotify( rr_opt( 'travel_songs' ), 'Songs discovered on my travels, on Spotify', 152 ); ?>
 	<?php if ( $rr_songs ) : ?>
 		<section style="background:#fff;padding:76px 24px"><div class="songs">
 			<div><?php rr_tape( 'Songs from my travels', 'clamp(23px, 2.5vw, 35px)', 'h2', -1.2, 'margin:0 0 14px' ); ?><p style="margin:0;font-size:18px">The ones I discovered along the way.</p></div>
