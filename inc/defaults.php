@@ -103,7 +103,7 @@ Will I definitely get the extras? | It depends on the hotel and the rate, so I�
 Do you earn anything if I book it myself? | If you use one of my links with a * next to it, yes. It costs you nothing extra.
 I’m not in the UK. Can you still help? | Yes! My clients are all over the world. Wherever you are, send me the form.
 What if I’ve already booked? | Message me before you change anything. I can’t always take a booking over, but I’ll tell you honestly if it’s worth trying.',
-	'plan_hotel_url' => 'https://secure.foratravel.com/intake/the-jaiye-concierge/14NiUywgQ7',
+	'plan_hotel_url' => 'https://trips.foratravel.com/the-jaiye-concierge/book',
 	'plan_trip_url' => 'https://secure.foratravel.com/intake/the-jaiye-concierge/u0EhQCy0A5',
 	'dollar_rate' => '1.28', // 23 December 2026.
 	'ad_sites' => 'trips.foratravel.com

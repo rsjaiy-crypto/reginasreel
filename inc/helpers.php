@@ -35,6 +35,10 @@ function rr_opt( $key ) {
 	if ( 'plan_qa' === $key && is_string( $saved[ $key ] ?? null ) ) {
 		$saved[ $key ] = str_replace( [ 'a planning fee', '$350 (about £275)', '$500 (about £370)' ], [ 'a design fee', '£350 ($500)', '£350 ($500)' ], $saved[ $key ] );
 	}
+	// The hotel button moved from the intake form to the client dashboard on 1 January 2027. Saved settings still hold the form.
+	if ( 'plan_hotel_url' === $key && false !== strpos( (string) ( $saved[ $key ] ?? '' ), '/intake/the-jaiye-concierge/14NiUywgQ7' ) ) {
+		unset( $saved[ $key ] );
+	}
 	if ( is_array( $saved ) && array_key_exists( $key, $saved ) ) {
 		return $saved[ $key ];
 	}
